@@ -1,0 +1,199 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.enrollments",
+    "parsedQuery": {
+      "$and": [
+        {
+          "courseId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e8424"
+            }
+          }
+        },
+        {
+          "studentId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3ebd44"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "1E2617AA",
+    "planCacheShapeHash": "1E2617AA",
+    "planCacheKey": "04D22CA6",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 1,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "progressPercent": 1,
+          "completedLessonIds": 1
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "courseId": {
+                  "$eq": {
+                    "$oid": "6b1eb64a36fbe8636e3e8424"
+                  }
+                }
+              },
+              {
+                "studentId": {
+                  "$eq": {
+                    "$oid": "6b1eb64a36fbe8636e3ebd44"
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "elearning.enrollments",
+          "direction": "forward"
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 37,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 114974,
+    "executionStages": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 36,
+      "works": 114975,
+      "advanced": 1,
+      "needTime": 114973,
+      "needYield": 0,
+      "saveState": 3,
+      "restoreState": 3,
+      "isEOF": 1,
+      "limitAmount": 1,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 36,
+        "works": 114974,
+        "advanced": 1,
+        "needTime": 114973,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 0,
+        "transformBy": {
+          "progressPercent": 1,
+          "completedLessonIds": 1
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "courseId": {
+                  "$eq": {
+                    "$oid": "6b1eb64a36fbe8636e3e8424"
+                  }
+                }
+              },
+              {
+                "studentId": {
+                  "$eq": {
+                    "$oid": "6b1eb64a36fbe8636e3ebd44"
+                  }
+                }
+              }
+            ]
+          },
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 12,
+          "works": 114974,
+          "advanced": 1,
+          "needTime": 114973,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 0,
+          "nss": "elearning.enrollments",
+          "direction": "forward",
+          "docsExamined": 114974
+        }
+      }
+    }
+  },
+  "queryShapeHash": "38EEDAC5734948787B0D3E4374E7864060692821B78E2D70C1A08FC12E549489",
+  "command": {
+    "find": "enrollments",
+    "filter": {
+      "studentId": {
+        "$oid": "6b1eb64a36fbe8636e3ebd44"
+      },
+      "courseId": {
+        "$oid": "6b1eb64a36fbe8636e3e8424"
+      }
+    },
+    "projection": {
+      "progressPercent": 1,
+      "completedLessonIds": 1
+    },
+    "limit": 1,
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "Air-Sofa",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1797175053,
+        "i": 6
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1797175053,
+      "i": 6
+    }
+  }
+}

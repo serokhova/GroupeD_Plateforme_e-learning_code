@@ -1,0 +1,230 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.enrollments",
+    "parsedQuery": {
+      "$and": [
+        {
+          "courseId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e8424"
+            }
+          }
+        },
+        {
+          "studentId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3ebd44"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "1E2617AA",
+    "planCacheShapeHash": "1E2617AA",
+    "planCacheKey": "E6FF94E5",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 1,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "progressPercent": 1,
+          "completedLessonIds": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nss": "elearning.enrollments",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "elearning.enrollments",
+            "keyPattern": {
+              "studentId": 1,
+              "courseId": 1
+            },
+            "indexName": "enr_student_course_uq",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "studentId": [],
+              "courseId": []
+            },
+            "isUnique": true,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "studentId": [
+                "[ObjectId('6b1eb64a36fbe8636e3ebd44'), ObjectId('6b1eb64a36fbe8636e3ebd44')]"
+              ],
+              "courseId": [
+                "[ObjectId('6b1eb64a36fbe8636e3e8424'), ObjectId('6b1eb64a36fbe8636e3e8424')]"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "executionStages": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 0,
+      "works": 2,
+      "advanced": 1,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "limitAmount": 1,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "transformBy": {
+          "progressPercent": 1,
+          "completedLessonIds": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "nss": "elearning.enrollments",
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 1,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 0,
+            "nss": "elearning.enrollments",
+            "keyPattern": {
+              "studentId": 1,
+              "courseId": 1
+            },
+            "indexName": "enr_student_course_uq",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "studentId": [],
+              "courseId": []
+            },
+            "isUnique": true,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "studentId": [
+                "[ObjectId('6b1eb64a36fbe8636e3ebd44'), ObjectId('6b1eb64a36fbe8636e3ebd44')]"
+              ],
+              "courseId": [
+                "[ObjectId('6b1eb64a36fbe8636e3e8424'), ObjectId('6b1eb64a36fbe8636e3e8424')]"
+              ]
+            },
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0,
+            "peakTrackedMemBytes": 0
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "38EEDAC5734948787B0D3E4374E7864060692821B78E2D70C1A08FC12E549489",
+  "command": {
+    "find": "enrollments",
+    "filter": {
+      "studentId": {
+        "$oid": "6b1eb64a36fbe8636e3ebd44"
+      },
+      "courseId": {
+        "$oid": "6b1eb64a36fbe8636e3e8424"
+      }
+    },
+    "projection": {
+      "progressPercent": 1,
+      "completedLessonIds": 1
+    },
+    "limit": 1,
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "Air-Sofa",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1797175053,
+        "i": 11
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1797175053,
+      "i": 11
+    }
+  }
+}

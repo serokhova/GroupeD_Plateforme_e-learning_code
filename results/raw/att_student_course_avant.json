@@ -1,0 +1,219 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.quizAttempts",
+    "parsedQuery": {
+      "$and": [
+        {
+          "courseId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e91c1"
+            }
+          }
+        },
+        {
+          "studentId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e944b"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "2825FFFF",
+    "planCacheShapeHash": "2825FFFF",
+    "planCacheKey": "48CAD8DD",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "BATCHED_DELETE",
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "studentId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e944b"
+            }
+          }
+        },
+        "nss": "elearning.quizAttempts",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "elearning.quizAttempts",
+          "keyPattern": {
+            "courseId": 1,
+            "classId": 1
+          },
+          "indexName": "att_course_class",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "courseId": [],
+            "classId": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "courseId": [
+              "[ObjectId('6b1eb64a36fbe8636e3e91c1'), ObjectId('6b1eb64a36fbe8636e3e91c1')]"
+            ],
+            "classId": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 0,
+    "executionTimeMillis": 2,
+    "totalKeysExamined": 4196,
+    "totalDocsExamined": 4196,
+    "executionStages": {
+      "isCached": false,
+      "stage": "BATCHED_DELETE",
+      "nReturned": 0,
+      "executionTimeMillisEstimate": 0,
+      "works": 4197,
+      "advanced": 0,
+      "needTime": 4196,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nWouldDelete": 7,
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "studentId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e944b"
+            }
+          }
+        },
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 0,
+        "works": 4197,
+        "advanced": 7,
+        "needTime": 4189,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "elearning.quizAttempts",
+        "docsExamined": 4196,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 4196,
+          "executionTimeMillisEstimate": 0,
+          "works": 4197,
+          "advanced": 4196,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "nss": "elearning.quizAttempts",
+          "keyPattern": {
+            "courseId": 1,
+            "classId": 1
+          },
+          "indexName": "att_course_class",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "courseId": [],
+            "classId": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "courseId": [
+              "[ObjectId('6b1eb64a36fbe8636e3e91c1'), ObjectId('6b1eb64a36fbe8636e3e91c1')]"
+            ],
+            "classId": [
+              "[MinKey, MaxKey]"
+            ]
+          },
+          "keysExamined": 4196,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "peakTrackedMemBytes": 0
+        }
+      }
+    }
+  },
+  "command": {
+    "delete": "quizAttempts",
+    "deletes": [
+      {
+        "q": {
+          "studentId": {
+            "$oid": "6b1eb64a36fbe8636e3e944b"
+          },
+          "courseId": {
+            "$oid": "6b1eb64a36fbe8636e3e91c1"
+          }
+        },
+        "limit": 0
+      }
+    ],
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "Air-Sofa",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1797175055,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1797175055,
+      "i": 3
+    }
+  }
+}

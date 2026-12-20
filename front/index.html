@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateforme e-learning – Groupe D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/front/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Plateforme e-learning</a>
+  <nav id="nav" aria-label="Navigation principale"></nav>
+  <div id="account" class="account"></div>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="confirm">
+  <p id="confirm-text"></p>
+  <div class="row end">
+    <button class="btn" id="confirm-no">Annuler</button>
+    <button class="btn danger" id="confirm-yes"></button>
+  </div>
+</dialog>
+<details class="log">
+  <summary>Appels API <span id="log-count">0</span></summary>
+  <ol id="log"></ol>
+</details>
+<script src="/front/app.js"></script>
+</body>
+</html>

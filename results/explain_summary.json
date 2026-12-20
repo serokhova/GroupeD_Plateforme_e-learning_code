@@ -1,0 +1,506 @@
+[
+  {
+    "index": "enr_student_course_uq",
+    "collection": "enrollments",
+    "keys": {
+      "studentId": 1,
+      "courseId": 1
+    },
+    "options": {
+      "unique": true
+    },
+    "features": "F3, F5 (et F1, F7, F9, F10)",
+    "query": {
+      "studentId": {
+        "$oid": "6b1eb64a36fbe8636e3ebd44"
+      },
+      "courseId": {
+        "$oid": "6b1eb64a36fbe8636e3e8424"
+      }
+    },
+    "collectionCount": 229946,
+    "indexSizeKB": 2236,
+    "before": {
+      "plan": "COLLSCAN > PROJECTION_SIMPLE > LIMIT",
+      "nReturned": 1,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 114974,
+      "executionTimeMillis": 36
+    },
+    "after": {
+      "plan": "IXSCAN(enr_student_course_uq) > FETCH > PROJECTION_SIMPLE > LIMIT",
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionTimeMillis": 0
+    }
+  },
+  {
+    "index": "enr_course_class_completed",
+    "collection": "enrollments",
+    "keys": {
+      "courseId": 1,
+      "classId": 1
+    },
+    "options": {
+      "partialFilterExpression": {
+        "progressPercent": 100
+      }
+    },
+    "features": "F8 (éligibilité au certificat)",
+    "query": [
+      {
+        "$match": {
+          "courseId": {
+            "$oid": "6b1eb64a36fbe8636e3e8c49"
+          },
+          "classId": {
+            "$in": [
+              {
+                "$oid": "6b1eb64a36fbe8636e3e944a"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9474"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e949e"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e94c8"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e94f2"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e951c"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9546"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9570"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e959a"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e95c4"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e95ee"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9618"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9642"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e966c"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9696"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e96c0"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e96ea"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9714"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e973e"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9768"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9792"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e97bc"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e97e6"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9810"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e983a"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9864"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e988e"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e98b8"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e98e2"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e990c"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9936"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9960"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e998a"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e99b4"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e99de"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9a08"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9a32"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9a5c"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9a86"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9ab0"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9ada"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9b04"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9b2e"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9b58"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9b82"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9bac"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9bd6"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9c00"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9c2a"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9c54"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9c7e"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9ca8"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9cd2"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9cfc"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9d26"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9d50"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9d7a"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9da4"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9dce"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9df8"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9e22"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9e4c"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9e76"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9ea0"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9eca"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9ef4"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9f1e"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9f48"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9f72"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9f9c"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9fc6"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3e9ff0"
+              }
+            ]
+          },
+          "progressPercent": 100
+        }
+      },
+      {
+        "$project": {
+          "studentId": 1,
+          "classId": 1,
+          "quizzesDone": {
+            "$size": "$quizResults"
+          },
+          "avgQuizScore": {
+            "$avg": "$quizResults.bestScore"
+          }
+        }
+      },
+      {
+        "$match": {
+          "quizzesDone": 9,
+          "avgQuizScore": {
+            "$gte": 60
+          }
+        }
+      }
+    ],
+    "collectionCount": 229946,
+    "indexSizeKB": 40,
+    "before": {
+      "plan": "COLLSCAN > PROJECTION_DEFAULT",
+      "nReturned": 56,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 229946,
+      "executionTimeMillis": 63
+    },
+    "after": {
+      "plan": "IXSCAN(enr_course_class_completed) > FETCH > PROJECTION_DEFAULT",
+      "nReturned": 56,
+      "totalKeysExamined": 93,
+      "totalDocsExamined": 56,
+      "executionTimeMillis": 0
+    }
+  },
+  {
+    "index": "att_course_class",
+    "collection": "quizAttempts",
+    "keys": {
+      "courseId": 1,
+      "classId": 1
+    },
+    "options": {},
+    "features": "F8 (statistiques par classe et par quiz)",
+    "query": [
+      {
+        "$match": {
+          "courseId": {
+            "$oid": "6b1eb64a36fbe8636e3e805d"
+          },
+          "classId": {
+            "$in": [
+              {
+                "$oid": "6b1eb64a36fbe8636e3eabc0"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3eb097"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3eb56e"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "classId": "$classId",
+            "quizId": "$quizId",
+            "studentId": "$studentId"
+          },
+          "best": {
+            "$max": "$scorePercent"
+          },
+          "passed": {
+            "$max": "$passed"
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "classId": "$_id.classId",
+            "quizId": "$_id.quizId"
+          },
+          "avgBestScore": {
+            "$avg": "$best"
+          },
+          "students": {
+            "$sum": 1
+          },
+          "passedStudents": {
+            "$sum": {
+              "$cond": [
+                "$passed",
+                1,
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "collectionCount": 802345,
+    "indexSizeKB": 7312,
+    "before": {
+      "plan": "COLLSCAN > GROUP",
+      "nReturned": 16,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 802345,
+      "executionTimeMillis": 223
+    },
+    "after": {
+      "plan": "IXSCAN(att_course_class) > FETCH > GROUP",
+      "nReturned": 16,
+      "totalKeysExamined": 311,
+      "totalDocsExamined": 311,
+      "executionTimeMillis": 1
+    }
+  },
+  {
+    "index": "att_student_course",
+    "collection": "quizAttempts",
+    "keys": {
+      "studentId": 1,
+      "courseId": 1
+    },
+    "options": {},
+    "features": "F10 (suppression des tentatives)",
+    "query": {
+      "studentId": {
+        "$oid": "6b1eb64a36fbe8636e3e944b"
+      },
+      "courseId": {
+        "$oid": "6b1eb64a36fbe8636e3e91c1"
+      }
+    },
+    "collectionCount": 802345,
+    "indexSizeKB": 7460,
+    "before": {
+      "plan": "IXSCAN(att_course_class) > FETCH > BATCHED_DELETE",
+      "nReturned": 0,
+      "totalKeysExamined": 4196,
+      "totalDocsExamined": 4196,
+      "executionTimeMillis": 2
+    },
+    "after": {
+      "plan": "IXSCAN(att_student_course) > FETCH > BATCHED_DELETE",
+      "nReturned": 0,
+      "totalKeysExamined": 7,
+      "totalDocsExamined": 7,
+      "executionTimeMillis": 0
+    }
+  },
+  {
+    "index": "crs_level_status_subject",
+    "collection": "courses",
+    "keys": {
+      "level": 1,
+      "status": 1,
+      "subject": 1
+    },
+    "options": {},
+    "features": "F2 (catalogue d'un niveau)",
+    "query": {
+      "level": "3e",
+      "status": "published"
+    },
+    "collectionCount": 100,
+    "indexSizeKB": 20,
+    "before": {
+      "plan": "COLLSCAN > PROJECTION_SIMPLE > SORT",
+      "nReturned": 14,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100,
+      "executionTimeMillis": 0
+    },
+    "after": {
+      "plan": "IXSCAN(crs_level_status_subject) > FETCH > PROJECTION_SIMPLE > SORT",
+      "nReturned": 14,
+      "totalKeysExamined": 14,
+      "totalDocsExamined": 14,
+      "executionTimeMillis": 0
+    }
+  },
+  {
+    "index": "cls_teachings_professor",
+    "collection": "classes",
+    "keys": {
+      "teachings.professorId": 1
+    },
+    "options": {},
+    "features": "F8 (classes d'un professeur)",
+    "query": {
+      "teachings": {
+        "$elemMatch": {
+          "professorId": {
+            "$oid": "6b1eb64a36fbe8636e3e79e8"
+          },
+          "courseId": {
+            "$oid": "6b1eb64a36fbe8636e3e805d"
+          }
+        }
+      }
+    },
+    "collectionCount": 1000,
+    "indexSizeKB": 116,
+    "before": {
+      "plan": "COLLSCAN > PROJECTION_SIMPLE",
+      "nReturned": 3,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1000,
+      "executionTimeMillis": 1
+    },
+    "after": {
+      "plan": "IXSCAN(cls_teachings_professor) > FETCH > PROJECTION_SIMPLE",
+      "nReturned": 3,
+      "totalKeysExamined": 17,
+      "totalDocsExamined": 17,
+      "executionTimeMillis": 0
+    }
+  }
+]

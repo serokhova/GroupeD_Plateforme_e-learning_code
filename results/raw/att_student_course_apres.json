@@ -1,0 +1,245 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.quizAttempts",
+    "parsedQuery": {
+      "$and": [
+        {
+          "courseId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e91c1"
+            }
+          }
+        },
+        {
+          "studentId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e944b"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "2825FFFF",
+    "planCacheShapeHash": "2825FFFF",
+    "planCacheKey": "838CE44B",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "BATCHED_DELETE",
+      "inputStage": {
+        "stage": "FETCH",
+        "nss": "elearning.quizAttempts",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "elearning.quizAttempts",
+          "keyPattern": {
+            "studentId": 1,
+            "courseId": 1
+          },
+          "indexName": "att_student_course",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "studentId": [],
+            "courseId": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "studentId": [
+              "[ObjectId('6b1eb64a36fbe8636e3e944b'), ObjectId('6b1eb64a36fbe8636e3e944b')]"
+            ],
+            "courseId": [
+              "[ObjectId('6b1eb64a36fbe8636e3e91c1'), ObjectId('6b1eb64a36fbe8636e3e91c1')]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": [
+      {
+        "isCached": false,
+        "stage": "FETCH",
+        "filter": {
+          "studentId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e944b"
+            }
+          }
+        },
+        "nss": "elearning.quizAttempts",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "elearning.quizAttempts",
+          "keyPattern": {
+            "courseId": 1,
+            "classId": 1
+          },
+          "indexName": "att_course_class",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "courseId": [],
+            "classId": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "courseId": [
+              "[ObjectId('6b1eb64a36fbe8636e3e91c1'), ObjectId('6b1eb64a36fbe8636e3e91c1')]"
+            ],
+            "classId": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 0,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 7,
+    "totalDocsExamined": 7,
+    "executionStages": {
+      "isCached": false,
+      "stage": "BATCHED_DELETE",
+      "nReturned": 0,
+      "executionTimeMillisEstimate": 0,
+      "works": 8,
+      "advanced": 0,
+      "needTime": 7,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nWouldDelete": 7,
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 0,
+        "works": 9,
+        "advanced": 7,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "nss": "elearning.quizAttempts",
+        "docsExamined": 7,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 7,
+          "executionTimeMillisEstimate": 0,
+          "works": 8,
+          "advanced": 7,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "nss": "elearning.quizAttempts",
+          "keyPattern": {
+            "studentId": 1,
+            "courseId": 1
+          },
+          "indexName": "att_student_course",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "studentId": [],
+            "courseId": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "studentId": [
+              "[ObjectId('6b1eb64a36fbe8636e3e944b'), ObjectId('6b1eb64a36fbe8636e3e944b')]"
+            ],
+            "courseId": [
+              "[ObjectId('6b1eb64a36fbe8636e3e91c1'), ObjectId('6b1eb64a36fbe8636e3e91c1')]"
+            ]
+          },
+          "keysExamined": 7,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "peakTrackedMemBytes": 0
+        }
+      }
+    }
+  },
+  "command": {
+    "delete": "quizAttempts",
+    "deletes": [
+      {
+        "q": {
+          "studentId": {
+            "$oid": "6b1eb64a36fbe8636e3e944b"
+          },
+          "courseId": {
+            "$oid": "6b1eb64a36fbe8636e3e91c1"
+          }
+        },
+        "limit": 0
+      }
+    ],
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "Air-Sofa",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1797175056,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1797175056,
+      "i": 3
+    }
+  }
+}

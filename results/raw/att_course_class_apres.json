@@ -1,0 +1,450 @@
+{
+  "explainVersion": "2",
+  "queryPlanner": {
+    "namespace": "elearning.quizAttempts",
+    "parsedQuery": {
+      "$and": [
+        {
+          "courseId": {
+            "$eq": {
+              "$oid": "6b1eb64a36fbe8636e3e805d"
+            }
+          }
+        },
+        {
+          "classId": {
+            "$in": [
+              {
+                "$oid": "6b1eb64a36fbe8636e3eabc0"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3eb097"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3eb56e"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "8D6F7194",
+    "planCacheShapeHash": "8D6F7194",
+    "planCacheKey": "C6F33F18",
+    "optimizationTimeMillis": 0,
+    "optimizedPipeline": true,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+        "stage": "GROUP",
+        "planNodeId": 5,
+        "inputStage": {
+          "stage": "GROUP",
+          "planNodeId": 4,
+          "inputStage": {
+            "stage": "FETCH",
+            "planNodeId": 2,
+            "nss": "elearning.quizAttempts",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "planNodeId": 1,
+              "nss": "elearning.quizAttempts",
+              "keyPattern": {
+                "courseId": 1,
+                "classId": 1
+              },
+              "indexName": "att_course_class",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "courseId": [],
+                "classId": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "courseId": [
+                  "[ObjectId('6b1eb64a36fbe8636e3e805d'), ObjectId('6b1eb64a36fbe8636e3e805d')]"
+                ],
+                "classId": [
+                  "[ObjectId('6b1eb64a36fbe8636e3eabc0'), ObjectId('6b1eb64a36fbe8636e3eabc0')]",
+                  "[ObjectId('6b1eb64a36fbe8636e3eb097'), ObjectId('6b1eb64a36fbe8636e3eb097')]",
+                  "[ObjectId('6b1eb64a36fbe8636e3eb56e'), ObjectId('6b1eb64a36fbe8636e3eb56e')]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "slotBasedPlan": {
+        "slots": "$$RESULT=s35 env: { s1 = [{\"l\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EABC001), \"h\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EABC0FE)}, {\"l\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB09701), \"h\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB097FE)}, {\"l\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB56E01), \"h\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB56EFE)}], s10 = {\"courseId\" : 1, \"classId\" : 1} }",
+        "stages": "[5] project [s35 = newBsonObj(\"_id\", s33, \"avgBestScore\", s27, \"students\", s29, \"passedStudents\", s34)] \n[5] project [s33 = newObj(\"classId\", s25, \"quizId\", s26), s34 = doubleDoubleSumFinalize(s32)] \n[5] group [s25, s26] [s27 = _internalArithmeticAverage::accumulate(s27, s23), s29 = _internalCount::accumulate(s29, 1), s32 = aggDoubleDoubleSum(\n    if coerceToBool(s24) \n    then 1 \n    else 0 \n)] spillSlots[s28, s30, s31] mergingExprs[_internalArithmeticAverage::merge(s28), _internalCount::merge(s30), aggMergeDoubleDoubleSums(s31)] \n[5] extract_field_paths inputs[s22 = Get(_id)/Id, s23 = Get(best)/Id, s24 = Get(passed)/Id] outputs[s25 = Get(_id)/Traverse/Get(classId)/Id, s26 = Get(_id)/Traverse/Get(quizId)/Id] \n[4] project [s22 = newObj(\"classId\", s13, \"quizId\", s15, \"studentId\", s17), s23 = (s19 ?: null), s24 = (s21 ?: null)] \n[4] group [s13, s15, s17] [s19 = max(fillType(s16, 1088, Nothing)), s21 = max(fillType(s14, 1088, Nothing))] spillSlots[s18, s20] mergingExprs[max(fillType(s18, 1088, Nothing)), max(fillType(s20, 1088, Nothing))] \n[2] fetch s6 = seek, s11 = result, s12 = recordId, s9 = inSnapshotId, s7 = inIndexIdent, s8 = inIndexKey, s10 = inIndexKeyPattern [s13 = classId, s14 = passed, s15 = quizId, s16 = scorePercent, s17 = studentId] @\"19fb2097-fdcb-4b76-af6f-3720eedc7791\" \n[1] nlj inner [] [s4, s5] \n    left \n        [1] project [s4 = getField(s2, \"l\"), s5 = getField(s2, \"h\")] \n        [1] unwind s2 = outField, s3 = outIndex, s1 = inField !_preserveNullAndEmptyArrays \n        [1] limit 1ll \n        [1] coscan \n    right \n        [1] ixseek seekKeyLow = s4 seekKeyHigh = s5 [s8 = indexKey, s6 = recordId, s9 = snapshotId, s7 = indexIdent] [] @\"19fb2097-fdcb-4b76-af6f-3720eedc7791\" @\"att_course_class\" forward \n"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 16,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 311,
+    "totalDocsExamined": 311,
+    "executionStages": {
+      "stage": "project",
+      "planNodeId": 5,
+      "nReturned": 16,
+      "executionTimeMillisEstimate": 0,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "projections": {
+        "35": "newBsonObj(\"_id\", s33, \"avgBestScore\", s27, \"students\", s29, \"passedStudents\", s34) "
+      },
+      "inputStage": {
+        "stage": "project",
+        "planNodeId": 5,
+        "nReturned": 16,
+        "executionTimeMillisEstimate": 0,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "projections": {
+          "33": "newObj(\"classId\", s25, \"quizId\", s26) ",
+          "34": "doubleDoubleSumFinalize(s32) "
+        },
+        "inputStage": {
+          "stage": "group",
+          "planNodeId": 5,
+          "nReturned": 16,
+          "executionTimeMillisEstimate": 0,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "groupBySlots": [
+            25,
+            26
+          ],
+          "expressions": {
+            "27": "_internalArithmeticAverage::accumulate(s27, s23) ",
+            "29": "_internalCount::accumulate(s29, 1) ",
+            "32": "aggDoubleDoubleSum(\n    if coerceToBool(s24) \n    then 1 \n    else 0 \n) ",
+            "initExprs": {
+              "27": null,
+              "29": null,
+              "32": null,
+              "mergingExprs": {
+                "28": "_internalArithmeticAverage::merge(s28) ",
+                "30": "_internalCount::merge(s30) ",
+                "31": "aggMergeDoubleDoubleSums(s31) "
+              }
+            }
+          },
+          "usedDisk": false,
+          "spills": 0,
+          "spilledBytes": 0,
+          "spilledRecords": 0,
+          "spilledDataStorageSize": 0,
+          "peakTrackedMemBytes": 3675,
+          "inputStage": {
+            "stage": "extract_field_paths",
+            "planNodeId": 5,
+            "nReturned": 201,
+            "executionTimeMillisEstimate": 0,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "inputStage": {
+              "stage": "project",
+              "planNodeId": 4,
+              "nReturned": 201,
+              "executionTimeMillisEstimate": 0,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 1,
+              "projections": {
+                "22": "newObj(\"classId\", s13, \"quizId\", s15, \"studentId\", s17) ",
+                "23": "(s19 ?: null) ",
+                "24": "(s21 ?: null) "
+              },
+              "inputStage": {
+                "stage": "group",
+                "planNodeId": 4,
+                "nReturned": 201,
+                "executionTimeMillisEstimate": 0,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 0,
+                "restoreState": 0,
+                "isEOF": 1,
+                "groupBySlots": [
+                  13,
+                  15,
+                  17
+                ],
+                "expressions": {
+                  "19": "max(fillType(s16, 1088, Nothing)) ",
+                  "21": "max(fillType(s14, 1088, Nothing)) ",
+                  "initExprs": {
+                    "19": null,
+                    "21": null,
+                    "mergingExprs": {
+                      "18": "max(fillType(s18, 1088, Nothing)) ",
+                      "20": "max(fillType(s20, 1088, Nothing)) "
+                    }
+                  }
+                },
+                "usedDisk": false,
+                "spills": 0,
+                "spilledBytes": 0,
+                "spilledRecords": 0,
+                "spilledDataStorageSize": 0,
+                "peakTrackedMemBytes": 18532,
+                "inputStage": {
+                  "stage": "fetch",
+                  "planNodeId": 2,
+                  "nReturned": 311,
+                  "executionTimeMillisEstimate": 0,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 0,
+                  "restoreState": 0,
+                  "isEOF": 1,
+                  "numReads": 311,
+                  "inputStage": {
+                    "stage": "nlj",
+                    "planNodeId": 1,
+                    "nReturned": 311,
+                    "executionTimeMillisEstimate": 0,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 0,
+                    "restoreState": 0,
+                    "isEOF": 1,
+                    "totalDocsExamined": 0,
+                    "totalKeysExamined": 311,
+                    "collectionScans": 0,
+                    "collectionSeeks": 0,
+                    "indexScans": 0,
+                    "indexSeeks": 3,
+                    "indexesUsed": [
+                      "att_course_class"
+                    ],
+                    "innerOpens": 3,
+                    "innerCloses": 1,
+                    "outerProjects": [],
+                    "outerCorrelated": [
+                      4,
+                      5
+                    ],
+                    "outerStage": {
+                      "stage": "project",
+                      "planNodeId": 1,
+                      "nReturned": 3,
+                      "executionTimeMillisEstimate": 0,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 0,
+                      "restoreState": 0,
+                      "isEOF": 1,
+                      "projections": {
+                        "4": "getField(s2, \"l\") ",
+                        "5": "getField(s2, \"h\") "
+                      },
+                      "inputStage": {
+                        "stage": "unwind",
+                        "planNodeId": 1,
+                        "nReturned": 3,
+                        "executionTimeMillisEstimate": 0,
+                        "opens": 1,
+                        "closes": 1,
+                        "saveState": 0,
+                        "restoreState": 0,
+                        "isEOF": 1,
+                        "inputSlot": 1,
+                        "outSlot": 2,
+                        "outIndexSlot": 3,
+                        "preserveNullAndEmptyArrays": 0,
+                        "inputStage": {
+                          "stage": "limit",
+                          "planNodeId": 1,
+                          "nReturned": 1,
+                          "executionTimeMillisEstimate": 0,
+                          "opens": 1,
+                          "closes": 1,
+                          "saveState": 0,
+                          "restoreState": 0,
+                          "isEOF": 1,
+                          "limit": 1,
+                          "inputStage": {
+                            "stage": "coscan",
+                            "planNodeId": 1,
+                            "nReturned": 1,
+                            "executionTimeMillisEstimate": 0,
+                            "opens": 1,
+                            "closes": 1,
+                            "saveState": 0,
+                            "restoreState": 0,
+                            "isEOF": 0
+                          }
+                        }
+                      }
+                    },
+                    "innerStage": {
+                      "stage": "ixseek",
+                      "planNodeId": 1,
+                      "nReturned": 311,
+                      "executionTimeMillisEstimate": 0,
+                      "opens": 3,
+                      "closes": 1,
+                      "saveState": 0,
+                      "restoreState": 0,
+                      "isEOF": 1,
+                      "indexName": "att_course_class",
+                      "keysExamined": 311,
+                      "seeks": 3,
+                      "numReads": 314,
+                      "indexKeySlot": 8,
+                      "recordIdSlot": 6,
+                      "snapshotIdSlot": 9,
+                      "indexIdentSlot": 7,
+                      "outputSlots": [],
+                      "indexKeysToInclude": "00000000000000000000000000000000",
+                      "seekKeyLow": "s4 ",
+                      "seekKeyHigh": "s5 "
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "F9695ACAF4795F37503568C77B190DB7E2C436B484C99C63545415E69FBEC7AB",
+  "peakTrackedMemBytes": 22207,
+  "command": {
+    "aggregate": "quizAttempts",
+    "pipeline": [
+      {
+        "$match": {
+          "courseId": {
+            "$oid": "6b1eb64a36fbe8636e3e805d"
+          },
+          "classId": {
+            "$in": [
+              {
+                "$oid": "6b1eb64a36fbe8636e3eabc0"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3eb097"
+              },
+              {
+                "$oid": "6b1eb64a36fbe8636e3eb56e"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "classId": "$classId",
+            "quizId": "$quizId",
+            "studentId": "$studentId"
+          },
+          "best": {
+            "$max": "$scorePercent"
+          },
+          "passed": {
+            "$max": "$passed"
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "classId": "$_id.classId",
+            "quizId": "$_id.quizId"
+          },
+          "avgBestScore": {
+            "$avg": "$best"
+          },
+          "students": {
+            "$sum": 1
+          },
+          "passedStudents": {
+            "$sum": {
+              "$cond": [
+                "$passed",
+                1,
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "Air-Sofa",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1797175055,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1797175055,
+      "i": 3
+    }
+  }
+}
