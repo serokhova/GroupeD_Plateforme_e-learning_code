@@ -277,7 +277,6 @@ def f8_dashboard(db, professor_id, course_id):
                       "avgBestScore": {"$round": ["$avgBestScore", 1]},
                       "passRate": {"$round": [{"$multiply": [
                           {"$divide": ["$passedStudents", "$students"]}, 100]}, 1]}}},
-        {"$sort": {"classId": 1, "quizId": 1}},
     ]))
     module_of = {m["quizId"]: (m["position"], m["title"]) for m in course["modules"]}
     names = {c["_id"]: c["name"] for c in classes}

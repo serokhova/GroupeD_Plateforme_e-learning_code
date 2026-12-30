@@ -73,6 +73,51 @@ def test_f2_catalog(api):
     assert api.get("/api/courses?level=CP").status_code == 400
 
 
+# ------------------------------------------------------------------ requêtes / index
+def _plan_stages(node, acc=None):
+    acc = [] if acc is None else acc
+    if isinstance(node, dict):
+        if "stage" in node:
+            acc.append(node["stage"])
+        for v in node.values():
+            _plan_stages(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            _plan_stages(v, acc)
+    return acc
+
+
+def test_query_indexes_exist_and_serve_plans(db):
+    """Index de la review requêtes : présents, et plans sans SORT/COLLSCAN ciblés."""
+    names = {coll: set(db[coll].index_information()) for coll in
+             ("courses", "classes", "lessons", "comments")}
+    assert "crs_level_status_optional_subject" in names["courses"]
+    assert "cls_teachings_professor_course" in names["classes"]
+    assert "les_id_course" in names["lessons"]
+    assert "com_course_created" in names["comments"]
+
+    raw = db.command("explain", {"find": "courses",
+                                 "filter": {"level": "3e", "status": "published"},
+                                 "sort": {"isOptional": 1, "subject": 1}},
+                     verbosity="executionStats")
+    assert "SORT" not in _plan_stages(raw["queryPlanner"]["winningPlan"])
+
+    lesson = db.lessons.find_one({}, {"courseId": 1})
+    raw = db.command("explain", {"find": "lessons",
+                                 "filter": {"_id": lesson["_id"], "courseId": lesson["courseId"]},
+                                 "projection": {"_id": 1}, "limit": 1},
+                     verbosity="executionStats")
+    assert raw["executionStats"]["totalDocsExamined"] == 0
+
+    course_id = db.comments.find_one({}, {"courseId": 1})["courseId"]
+    raw = db.command("explain", {"find": "comments", "filter": {"courseId": course_id},
+                                 "sort": {"createdAt": -1}, "limit": 5},
+                     verbosity="executionStats")
+    stages = _plan_stages(raw["queryPlanner"]["winningPlan"])
+    assert "COLLSCAN" not in stages and "SORT" not in stages
+    assert raw["executionStats"]["totalDocsExamined"] <= 5
+
+
 # ------------------------------------------------------------------ F3
 def test_f3_overview_with_progress(db, api):
     e = db.enrollments.find_one({"progressPercent": {"$gt": 0, "$lt": 100}})

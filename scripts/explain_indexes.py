@@ -139,16 +139,26 @@ def build_specs(db):
         "att_student_course": dict(
             feature="F10 (suppression des tentatives)", kind="delete", coll="quizAttempts",
             filter={"studentId": enr["studentId"], "courseId": enr["courseId"]}),
-        "crs_level_status_subject": dict(
+        "crs_level_status_optional_subject": dict(
             feature="F2 (catalogue d'un niveau)", kind="find", coll="courses",
             filter={"level": "3e", "status": "published"},
-            projection={"title": 1, "subject": 1, "isOptional": 1, "hasCertificate": 1},
+            projection={"title": 1, "subject": 1, "isOptional": 1, "hasCertificate": 1,
+                        "professors.name": 1, "lessonCount": 1},
             sort={"isOptional": 1, "subject": 1}),
-        "cls_teachings_professor": dict(
+        "cls_teachings_professor_course": dict(
             feature="F8 (classes d'un professeur)", kind="find", coll="classes",
             filter={"teachings": {"$elemMatch": {"professorId": t_math["professorId"],
                                                  "courseId": math["_id"]}}},
             projection={"name": 1}),
+        "les_id_course": dict(
+            feature="F5 (contrôle leçon/cours, requête couverte)", kind="find", coll="lessons",
+            filter=dict((k, db.lessons.find_one({}, {"courseId": 1})[k])
+                        for k in ("_id", "courseId")),
+            projection={"_id": 1}, limit=1),
+        "com_course_created": dict(
+            feature="F9 (reconstruction des 5 derniers avis)", kind="find", coll="comments",
+            filter={"courseId": db.comments.find_one({}, {"courseId": 1})["courseId"]},
+            sort={"createdAt": -1}, limit=5),
     }
 
 
