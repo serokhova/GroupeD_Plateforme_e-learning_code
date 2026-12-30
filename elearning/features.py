@@ -5,6 +5,7 @@ venant de l'extérieur passent par `oid()`, qui rejette toute valeur qui n'est p
 ObjectId valide (protection contre l'injection d'opérateurs NoSQL : aucune entrée
 utilisateur n'est insérée telle quelle dans un filtre).
 """
+import math
 from datetime import datetime, timezone
 
 from bson import ObjectId
@@ -16,6 +17,7 @@ from .db import TXN_OPTS
 
 LEVELS = ("6e", "5e", "4e", "3e", "2nde", "1re", "Tle")
 RECENT_COMMENTS = 5
+CURRENT_QUIZ_SCHEMA_VERSION = 2
 
 
 class FeatureError(Exception):
@@ -155,11 +157,20 @@ def f5_complete_lesson(db, student_id, course_id, lesson_id):
 
 # --------------------------------------------------------------------------- F6 (R)
 def f6_quiz(db, quiz_id):
-    """F6 – Afficher un quiz sans les corrigés (projection d'exclusion)."""
+    """F6 – Afficher un quiz sans les corrigés (projection d'exclusion, v1 et v2)."""
     quiz = db.quizzes.find_one({"_id": oid(quiz_id, "quizId")},
-                               {"questions.choices.isCorrect": 0, "questions.explanation": 0})
+                               {"questions.choices.isCorrect": 0, "questions.explanation": 0,
+                                "questions.correctValue": 0, "questions.tolerance": 0,
+                                "questions.partialTolerance": 0})
     if not quiz:
         raise NotFound("quiz introuvable")
+    version = quiz.setdefault("schemaVersion", 1)
+    if version == 1:
+        quiz["questions"] = [q for q in quiz["questions"] if q.get("type") != "numeric"]
+    else:
+        for q in quiz["questions"]:
+            if q.get("type") == "numeric":
+                q.pop("choices", None)
     return quiz
 
 
@@ -171,21 +182,34 @@ def _parse_answers(answers):
     for a in answers:
         if not isinstance(a, dict):
             raise FeatureError("réponse invalide")
-        qid, sel = a.get("questionId"), a.get("selected")
-        if isinstance(qid, bool) or not isinstance(qid, int) or not isinstance(sel, list) or \
-                not all(isinstance(i, int) and not isinstance(i, bool) and 0 <= i < 10
-                        for i in sel):
-            raise FeatureError("réponse invalide : {questionId: int, selected: [int]}")
+        qid = a.get("questionId")
+        if isinstance(qid, bool) or not isinstance(qid, int):
+            raise FeatureError("réponse invalide : {questionId: int, selected: [int] | value: number}")
         if qid in parsed:
             raise FeatureError("réponse en double pour une même question")
-        if len(set(sel)) != len(sel):
-            raise FeatureError("choix en double dans une même réponse")
-        parsed[qid] = sorted(sel)
+        has_sel, has_val = "selected" in a, "value" in a
+        if has_sel and not has_val:
+            sel = a["selected"]
+            if not isinstance(sel, list) or \
+                    not all(isinstance(i, int) and not isinstance(i, bool) and 0 <= i < 10
+                            for i in sel):
+                raise FeatureError("réponse invalide : {questionId: int, selected: [int] | value: number}")
+            if len(set(sel)) != len(sel):
+                raise FeatureError("choix en double dans une même réponse")
+            parsed[qid] = ("selected", sorted(sel))
+        elif has_val and not has_sel:
+            val = a["value"]
+            if val is not None and (isinstance(val, bool) or not isinstance(val, (int, float))
+                                    or not math.isfinite(val)):
+                raise FeatureError("réponse invalide : {questionId: int, selected: [int] | value: number}")
+            parsed[qid] = ("value", val)
+        else:
+            raise FeatureError("réponse invalide : {questionId: int, selected: [int] | value: number}")
     return parsed
 
 
 def f7_submit_attempt(db, student_id, quiz_id, answers, started_at=None):
-    """F7 – Corriger et enregistrer une tentative, mettre à jour le meilleur score.
+    """F7 – Corriger et enregistrer une tentative (v2), mettre à jour le meilleur score.
 
     Transaction : la tentative (quizAttempts) et le résumé (enrollments.quizResults)
     doivent rester cohérents, et le contrôle du nombre maximal de tentatives ne doit
@@ -207,26 +231,51 @@ def f7_submit_attempt(db, student_id, quiz_id, answers, started_at=None):
         previous = next((r for r in enr["quizResults"] if r["quizId"] == qid), None)
         if previous and previous["attempts"] >= quiz["maxAttempts"]:
             raise Conflict("nombre maximal de tentatives atteint")
-        n_choices = {q["questionId"]: len(q["choices"]) for q in quiz["questions"]}
-        for question_id, sel in given.items():
-            if question_id not in n_choices:
+        q_by_id = {q["questionId"]: q for q in quiz["questions"]}
+        quiz_version = quiz.get("schemaVersion", 1)
+        for question_id, (kind, payload) in given.items():
+            if question_id not in q_by_id:
                 raise FeatureError(f"question inconnue dans ce quiz : {question_id}")
-            if sel and max(sel) >= n_choices[question_id]:
-                raise FeatureError(f"choix hors limites pour la question {question_id}")
+            q = q_by_id[question_id]
+            if q.get("type") == "numeric":
+                if quiz_version < 2:
+                    raise FeatureError("question numérique réservée aux quiz v2")
+                if kind != "value":
+                    raise FeatureError(f"réponse numérique attendue pour la question {question_id}")
+            else:
+                if kind != "selected":
+                    raise FeatureError(f"liste de choix attendue pour la question {question_id}")
+                if payload and max(payload) >= len(q["choices"]):
+                    raise FeatureError(f"choix hors limites pour la question {question_id}")
         score, max_score, details, stored = 0, 0, [], []
         for q in quiz["questions"]:
-            good = [i for i, c in enumerate(q["choices"]) if c["isCorrect"]]
-            sel = given.get(q["questionId"], [])
-            ok = sel == good
-            score += q["points"] if ok else 0
             max_score += q["points"]
-            stored.append({"questionId": q["questionId"], "selected": sel})
-            details.append({"questionId": q["questionId"], "correct": ok,
+            if q.get("type") == "numeric":
+                val = given[q["questionId"]][1] if q["questionId"] in given else None
+                tol = q.get("tolerance", 0)
+                ptol = q.get("partialTolerance")
+                if val is not None and abs(val - q["correctValue"]) <= tol:
+                    earned, ok = q["points"], True
+                elif val is not None and ptol is not None and abs(val - q["correctValue"]) <= ptol:
+                    earned, ok = round(q["points"] / 2, 2), False
+                else:
+                    earned, ok = 0, False
+                stored.append({"questionId": q["questionId"], "value": val, "points": earned})
+            else:
+                good = [i for i, c in enumerate(q["choices"]) if c["isCorrect"]]
+                sel = given[q["questionId"]][1] if q["questionId"] in given else []
+                ok = sel == good
+                earned = q["points"] if ok else 0
+                stored.append({"questionId": q["questionId"], "selected": sel, "points": earned})
+            score += earned
+            details.append({"questionId": q["questionId"], "correct": ok, "points": earned,
                             "explanation": q.get("explanation")})
-        pct = round(100 * score / max_score)
+        score = int(score) if float(score).is_integer() else round(score, 2)
+        max_score = int(max_score) if float(max_score).is_integer() else round(max_score, 2)
+        pct = int(round(100 * score / max_score))
         passed = pct >= quiz["passingScore"]
         ts = now()
-        attempt = {"schemaVersion": 1, "quizId": qid, "studentId": sid,
+        attempt = {"schemaVersion": CURRENT_QUIZ_SCHEMA_VERSION, "quizId": qid, "studentId": sid,
                    "courseId": quiz["courseId"], "classId": enr["classId"],
                    "answers": stored, "score": score, "maxScore": max_score,
                    "scorePercent": pct, "passed": passed,

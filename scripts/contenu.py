@@ -171,6 +171,8 @@ def fill_quiz(quiz, idx, mods, rng):
     used = set()
     quiz["title"] = f"Quiz : {title}"
     for q in quiz["questions"]:
+        if q["type"] == "numeric":
+            continue
         good = [c["isCorrect"] for c in q["choices"]]
         if q["type"] == "true_false":
             for text, a in streams[good[0]]:
