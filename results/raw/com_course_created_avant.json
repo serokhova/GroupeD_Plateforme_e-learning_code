@@ -1,0 +1,156 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.comments",
+    "parsedQuery": {
+      "courseId": {
+        "$eq": {
+          "$oid": "6b3579124b301997c414d4ff"
+        }
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "CB0BB216",
+    "planCacheShapeHash": "CB0BB216",
+    "planCacheKey": "A380EA24",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "createdAt": -1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 5,
+      "type": "simple",
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "courseId": {
+            "$eq": {
+              "$oid": "6b3579124b301997c414d4ff"
+            }
+          }
+        },
+        "nss": "elearning.comments",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 5,
+    "executionTimeMillis": 9,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 20569,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 5,
+      "executionTimeMillisEstimate": 6,
+      "works": 20576,
+      "advanced": 5,
+      "needTime": 20570,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "sortPattern": {
+        "createdAt": -1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 5,
+      "type": "simple",
+      "totalDataSizeSorted": 976,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledRecords": 0,
+      "spilledBytes": 0,
+      "spilledDataStorageSize": 0,
+      "peakTrackedMemBytes": 988,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "courseId": {
+            "$eq": {
+              "$oid": "6b3579124b301997c414d4ff"
+            }
+          }
+        },
+        "nReturned": 260,
+        "executionTimeMillisEstimate": 6,
+        "works": 20570,
+        "advanced": 260,
+        "needTime": 20309,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "elearning.comments",
+        "direction": "forward",
+        "docsExamined": 20569
+      }
+    }
+  },
+  "queryShapeHash": "EED50D2CEFF28BC2313B2012D22A454B0348FD349067D900C22588AD68EADBA3",
+  "command": {
+    "find": "comments",
+    "filter": {
+      "courseId": {
+        "$oid": "6b3579124b301997c414d4ff"
+      }
+    },
+    "sort": {
+      "createdAt": -1
+    },
+    "limit": 5,
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "C3PO",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798666579,
+        "i": 10
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798666579,
+      "i": 10
+    }
+  }
+}

@@ -172,10 +172,15 @@ def _parse_answers(answers):
         if not isinstance(a, dict):
             raise FeatureError("réponse invalide")
         qid, sel = a.get("questionId"), a.get("selected")
-        if not isinstance(qid, int) or not isinstance(sel, list) or \
-                not all(isinstance(i, int) and 0 <= i < 10 for i in sel):
+        if isinstance(qid, bool) or not isinstance(qid, int) or not isinstance(sel, list) or \
+                not all(isinstance(i, int) and not isinstance(i, bool) and 0 <= i < 10
+                        for i in sel):
             raise FeatureError("réponse invalide : {questionId: int, selected: [int]}")
-        parsed[qid] = sorted(set(sel))
+        if qid in parsed:
+            raise FeatureError("réponse en double pour une même question")
+        if len(set(sel)) != len(sel):
+            raise FeatureError("choix en double dans une même réponse")
+        parsed[qid] = sorted(sel)
     return parsed
 
 
@@ -202,6 +207,12 @@ def f7_submit_attempt(db, student_id, quiz_id, answers, started_at=None):
         previous = next((r for r in enr["quizResults"] if r["quizId"] == qid), None)
         if previous and previous["attempts"] >= quiz["maxAttempts"]:
             raise Conflict("nombre maximal de tentatives atteint")
+        n_choices = {q["questionId"]: len(q["choices"]) for q in quiz["questions"]}
+        for question_id, sel in given.items():
+            if question_id not in n_choices:
+                raise FeatureError(f"question inconnue dans ce quiz : {question_id}")
+            if sel and max(sel) >= n_choices[question_id]:
+                raise FeatureError(f"choix hors limites pour la question {question_id}")
         score, max_score, details, stored = 0, 0, [], []
         for q in quiz["questions"]:
             good = [i for i, c in enumerate(q["choices"]) if c["isCorrect"]]
@@ -253,6 +264,8 @@ def f8_dashboard(db, professor_id, course_id):
     course = db.courses.find_one({"_id": cid}, {"title": 1, "hasCertificate": 1, "passingScore": 1,
                                                 "modules.position": 1, "modules.title": 1,
                                                 "modules.quizId": 1})
+    if not course:
+        raise NotFound("cours introuvable")
     stats = list(db.quizAttempts.aggregate([
         {"$match": {"courseId": cid, "classId": {"$in": class_ids}}},
         {"$group": {"_id": {"classId": "$classId", "quizId": "$quizId", "studentId": "$studentId"},
@@ -264,7 +277,6 @@ def f8_dashboard(db, professor_id, course_id):
                       "avgBestScore": {"$round": ["$avgBestScore", 1]},
                       "passRate": {"$round": [{"$multiply": [
                           {"$divide": ["$passedStudents", "$students"]}, 100]}, 1]}}},
-        {"$sort": {"classId": 1, "quizId": 1}},
     ]))
     module_of = {m["quizId"]: (m["position"], m["title"]) for m in course["modules"]}
     names = {c["_id"]: c["name"] for c in classes}
@@ -298,6 +310,8 @@ def f9_post_comment(db, student_id, course_id, text):
     if not db.enrollments.find_one({"studentId": sid, "courseId": cid}, {"_id": 1}):
         raise Forbidden("seul un élève inscrit peut commenter ce cours")
     st = db.students.find_one({"_id": sid}, {"firstName": 1, "lastName": 1})
+    if not st:
+        raise NotFound("élève introuvable")
     doc = {"courseId": cid, "studentId": sid,
            "authorName": f"{st['firstName']} {st['lastName'][0]}.",
            "text": text.strip(), "createdAt": now()}

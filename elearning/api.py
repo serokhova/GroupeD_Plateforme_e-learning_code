@@ -10,6 +10,7 @@ from datetime import datetime
 from bson import ObjectId
 from flask import Flask, jsonify, request
 from flask.json.provider import DefaultJSONProvider
+from werkzeug.exceptions import HTTPException
 
 from . import features as F
 from .db import get_db
@@ -47,6 +48,13 @@ def create_app(db=None):
     @app.errorhandler(F.FeatureError)
     def feature_error(e):
         return jsonify(error=str(e)), e.status
+
+    @app.errorhandler(Exception)
+    def unexpected_error(e):
+        if isinstance(e, HTTPException):
+            return jsonify(error=e.name), e.code
+        app.logger.exception("erreur inattendue")
+        return jsonify(error="erreur interne"), 500
 
     # F1 – inscription à une option
     @app.post("/api/students/<student_id>/enrollments")

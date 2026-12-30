@@ -1,0 +1,215 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.courses",
+    "parsedQuery": {
+      "$and": [
+        {
+          "level": {
+            "$eq": "3e"
+          }
+        },
+        {
+          "status": {
+            "$eq": "published"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "2A0AC4CE",
+    "planCacheShapeHash": "2A0AC4CE",
+    "planCacheKey": "602BDC6E",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "isOptional": 1,
+        "subject": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "PROJECTION_DEFAULT",
+        "transformBy": {
+          "title": 1,
+          "subject": 1,
+          "isOptional": 1,
+          "hasCertificate": 1,
+          "professors.name": 1,
+          "lessonCount": 1
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "level": {
+                  "$eq": "3e"
+                }
+              },
+              {
+                "status": {
+                  "$eq": "published"
+                }
+              }
+            ]
+          },
+          "nss": "elearning.courses",
+          "direction": "forward"
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 14,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 100,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 14,
+      "executionTimeMillisEstimate": 0,
+      "works": 116,
+      "advanced": 14,
+      "needTime": 101,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "sortPattern": {
+        "isOptional": 1,
+        "subject": 1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "totalDataSizeSorted": 4188,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledRecords": 0,
+      "spilledBytes": 0,
+      "spilledDataStorageSize": 0,
+      "peakTrackedMemBytes": 4188,
+      "inputStage": {
+        "stage": "PROJECTION_DEFAULT",
+        "nReturned": 14,
+        "executionTimeMillisEstimate": 0,
+        "works": 101,
+        "advanced": 14,
+        "needTime": 86,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "title": 1,
+          "subject": 1,
+          "isOptional": 1,
+          "hasCertificate": 1,
+          "professors.name": 1,
+          "lessonCount": 1
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "level": {
+                  "$eq": "3e"
+                }
+              },
+              {
+                "status": {
+                  "$eq": "published"
+                }
+              }
+            ]
+          },
+          "nReturned": 14,
+          "executionTimeMillisEstimate": 0,
+          "works": 101,
+          "advanced": 14,
+          "needTime": 86,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "nss": "elearning.courses",
+          "direction": "forward",
+          "docsExamined": 100
+        }
+      }
+    }
+  },
+  "queryShapeHash": "9E2C77FE5E14DF379F8D143FE467DF1C084290E8CF56D138CA5E1B87EF8E57D0",
+  "command": {
+    "find": "courses",
+    "filter": {
+      "level": "3e",
+      "status": "published"
+    },
+    "projection": {
+      "title": 1,
+      "subject": 1,
+      "isOptional": 1,
+      "hasCertificate": 1,
+      "professors.name": 1,
+      "lessonCount": 1
+    },
+    "sort": {
+      "isOptional": 1,
+      "subject": 1
+    },
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "C3PO",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798666578,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798666578,
+      "i": 3
+    }
+  }
+}

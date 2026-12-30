@@ -92,10 +92,15 @@ INDEXES = [
      {"name": "att_course_class"}, "F8"),
     ("quizAttempts", [("studentId", ASCENDING), ("courseId", ASCENDING)],
      {"name": "att_student_course"}, "F10"),
-    ("courses", [("level", ASCENDING), ("status", ASCENDING), ("subject", ASCENDING)],
-     {"name": "crs_level_status_subject"}, "F2"),
-    ("classes", [("teachings.professorId", ASCENDING)],
-     {"name": "cls_teachings_professor"}, "F8"),
+    ("courses", [("level", ASCENDING), ("status", ASCENDING),
+                 ("isOptional", ASCENDING), ("subject", ASCENDING)],
+     {"name": "crs_level_status_optional_subject"}, "F2"),
+    ("classes", [("teachings.professorId", ASCENDING), ("teachings.courseId", ASCENDING)],
+     {"name": "cls_teachings_professor_course"}, "F8"),
+    ("lessons", [("_id", ASCENDING), ("courseId", ASCENDING)],
+     {"name": "les_id_course"}, "F5"),
+    ("comments", [("courseId", ASCENDING), ("createdAt", -1)],
+     {"name": "com_course_created"}, "F9"),
 ]
 
 

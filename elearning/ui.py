@@ -73,7 +73,7 @@ def professors():
 
 @bp.get("/api/ui/professors/<professor_id>/courses")
 def professor_courses(professor_id):
-    """Cours enseignés par un professeur (index multikey cls_teachings_professor)."""
+    """Cours enseignés par un professeur (préfixe teachings.professorId de cls_teachings_professor_course)."""
     pid = F.oid(professor_id, "professorId")
     courses = {}
     for cls in db().classes.find({"teachings.professorId": pid}, {"teachings": 1}):

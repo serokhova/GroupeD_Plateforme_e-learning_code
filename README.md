@@ -38,6 +38,10 @@ python -m scripts.create_indexes   # idempotent (le seed crée déjà les index 
 python -m elearning.api            # puis ouvrir http://127.0.0.1:5000 dans un navigateur
 ```
 
+Si vous repartez d'une base déjà initialisée en v1, pensez à relancer `python -m scripts.seed`
+(ou à supprimer les deux anciens index remplacés `crs_level_status_subject` et
+`cls_teachings_professor`, car `create_indexes` est uniquement additif).
+
 Si un port est déjà pris (27017 par un autre `mongod`, 5000 par le récepteur AirPlay de macOS),
 choisissez-en d'autres : `mongod --port 27018 …`, `mongosh --port 27018 …`, puis dans `.env`
 `MONGODB_URI=mongodb://127.0.0.1:27018/?replicaSet=rs0` et `FLASK_PORT=5050`.
@@ -57,7 +61,7 @@ la route, le code de réponse et la durée.
 Autres commandes :
 
 ```bash
-python -m pytest -q                    # 21 tests sur une base dédiée elearning_test (créée puis supprimée)
+python -m pytest -q                    # 27 tests sur une base dédiée elearning_test (créée puis supprimée)
 python -m scripts.contenu              # met à jour les textes d'une base déjà remplie, sans toucher aux élèves
 python -m scripts.explain_indexes      # preuves explain("executionStats") avant/après → results/
 python -m scripts.seed --students 400  # petit jeu de données pour essayer rapidement

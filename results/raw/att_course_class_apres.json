@@ -7,7 +7,7 @@
         {
           "courseId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3e805d"
+              "$oid": "6b3579124b301997c414d66a"
             }
           }
         },
@@ -15,13 +15,13 @@
           "classId": {
             "$in": [
               {
-                "$oid": "6b1eb64a36fbe8636e3eabc0"
+                "$oid": "6b3579124b301997c41501cd"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3eb097"
+                "$oid": "6b3579124b301997c41506a4"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3eb56e"
+                "$oid": "6b3579124b301997c4150b7b"
               }
             ]
           }
@@ -71,12 +71,12 @@
               "direction": "forward",
               "indexBounds": {
                 "courseId": [
-                  "[ObjectId('6b1eb64a36fbe8636e3e805d'), ObjectId('6b1eb64a36fbe8636e3e805d')]"
+                  "[ObjectId('6b3579124b301997c414d66a'), ObjectId('6b3579124b301997c414d66a')]"
                 ],
                 "classId": [
-                  "[ObjectId('6b1eb64a36fbe8636e3eabc0'), ObjectId('6b1eb64a36fbe8636e3eabc0')]",
-                  "[ObjectId('6b1eb64a36fbe8636e3eb097'), ObjectId('6b1eb64a36fbe8636e3eb097')]",
-                  "[ObjectId('6b1eb64a36fbe8636e3eb56e'), ObjectId('6b1eb64a36fbe8636e3eb56e')]"
+                  "[ObjectId('6b3579124b301997c41501cd'), ObjectId('6b3579124b301997c41501cd')]",
+                  "[ObjectId('6b3579124b301997c41506a4'), ObjectId('6b3579124b301997c41506a4')]",
+                  "[ObjectId('6b3579124b301997c4150b7b'), ObjectId('6b3579124b301997c4150b7b')]"
                 ]
               }
             }
@@ -84,8 +84,8 @@
         }
       },
       "slotBasedPlan": {
-        "slots": "$$RESULT=s35 env: { s1 = [{\"l\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EABC001), \"h\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EABC0FE)}, {\"l\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB09701), \"h\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB097FE)}, {\"l\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB56E01), \"h\" : KS(646B1EB64A36FBE8636E3E805D646B1EB64A36FBE8636E3EB56EFE)}], s10 = {\"courseId\" : 1, \"classId\" : 1} }",
-        "stages": "[5] project [s35 = newBsonObj(\"_id\", s33, \"avgBestScore\", s27, \"students\", s29, \"passedStudents\", s34)] \n[5] project [s33 = newObj(\"classId\", s25, \"quizId\", s26), s34 = doubleDoubleSumFinalize(s32)] \n[5] group [s25, s26] [s27 = _internalArithmeticAverage::accumulate(s27, s23), s29 = _internalCount::accumulate(s29, 1), s32 = aggDoubleDoubleSum(\n    if coerceToBool(s24) \n    then 1 \n    else 0 \n)] spillSlots[s28, s30, s31] mergingExprs[_internalArithmeticAverage::merge(s28), _internalCount::merge(s30), aggMergeDoubleDoubleSums(s31)] \n[5] extract_field_paths inputs[s22 = Get(_id)/Id, s23 = Get(best)/Id, s24 = Get(passed)/Id] outputs[s25 = Get(_id)/Traverse/Get(classId)/Id, s26 = Get(_id)/Traverse/Get(quizId)/Id] \n[4] project [s22 = newObj(\"classId\", s13, \"quizId\", s15, \"studentId\", s17), s23 = (s19 ?: null), s24 = (s21 ?: null)] \n[4] group [s13, s15, s17] [s19 = max(fillType(s16, 1088, Nothing)), s21 = max(fillType(s14, 1088, Nothing))] spillSlots[s18, s20] mergingExprs[max(fillType(s18, 1088, Nothing)), max(fillType(s20, 1088, Nothing))] \n[2] fetch s6 = seek, s11 = result, s12 = recordId, s9 = inSnapshotId, s7 = inIndexIdent, s8 = inIndexKey, s10 = inIndexKeyPattern [s13 = classId, s14 = passed, s15 = quizId, s16 = scorePercent, s17 = studentId] @\"19fb2097-fdcb-4b76-af6f-3720eedc7791\" \n[1] nlj inner [] [s4, s5] \n    left \n        [1] project [s4 = getField(s2, \"l\"), s5 = getField(s2, \"h\")] \n        [1] unwind s2 = outField, s3 = outIndex, s1 = inField !_preserveNullAndEmptyArrays \n        [1] limit 1ll \n        [1] coscan \n    right \n        [1] ixseek seekKeyLow = s4 seekKeyHigh = s5 [s8 = indexKey, s6 = recordId, s9 = snapshotId, s7 = indexIdent] [] @\"19fb2097-fdcb-4b76-af6f-3720eedc7791\" @\"att_course_class\" forward \n"
+        "slots": "$$RESULT=s35 env: { s1 = [{\"l\" : KS(646B3579124B301997C414D66A646B3579124B301997C41501CD01), \"h\" : KS(646B3579124B301997C414D66A646B3579124B301997C41501CDFE)}, {\"l\" : KS(646B3579124B301997C414D66A646B3579124B301997C41506A401), \"h\" : KS(646B3579124B301997C414D66A646B3579124B301997C41506A4FE)}, {\"l\" : KS(646B3579124B301997C414D66A646B3579124B301997C4150B7B01), \"h\" : KS(646B3579124B301997C414D66A646B3579124B301997C4150B7BFE)}], s10 = {\"courseId\" : 1, \"classId\" : 1} }",
+        "stages": "[5] project [s35 = newBsonObj(\"_id\", s33, \"avgBestScore\", s27, \"students\", s29, \"passedStudents\", s34)] \n[5] project [s33 = newObj(\"classId\", s25, \"quizId\", s26), s34 = doubleDoubleSumFinalize(s32)] \n[5] group [s25, s26] [s27 = _internalArithmeticAverage::accumulate(s27, s23), s29 = _internalCount::accumulate(s29, 1), s32 = aggDoubleDoubleSum(\n    if coerceToBool(s24) \n    then 1 \n    else 0 \n)] spillSlots[s28, s30, s31] mergingExprs[_internalArithmeticAverage::merge(s28), _internalCount::merge(s30), aggMergeDoubleDoubleSums(s31)] \n[5] extract_field_paths inputs[s22 = Get(_id)/Id, s23 = Get(best)/Id, s24 = Get(passed)/Id] outputs[s25 = Get(_id)/Traverse/Get(classId)/Id, s26 = Get(_id)/Traverse/Get(quizId)/Id] \n[4] project [s22 = newObj(\"classId\", s13, \"quizId\", s15, \"studentId\", s17), s23 = (s19 ?: null), s24 = (s21 ?: null)] \n[4] group [s13, s15, s17] [s19 = max(fillType(s16, 1088, Nothing)), s21 = max(fillType(s14, 1088, Nothing))] spillSlots[s18, s20] mergingExprs[max(fillType(s18, 1088, Nothing)), max(fillType(s20, 1088, Nothing))] \n[2] fetch s6 = seek, s11 = result, s12 = recordId, s9 = inSnapshotId, s7 = inIndexIdent, s8 = inIndexKey, s10 = inIndexKeyPattern [s13 = classId, s14 = passed, s15 = quizId, s16 = scorePercent, s17 = studentId] @\"854072f8-9124-47db-814b-1d7bff666f0c\" \n[1] nlj inner [] [s4, s5] \n    left \n        [1] project [s4 = getField(s2, \"l\"), s5 = getField(s2, \"h\")] \n        [1] unwind s2 = outField, s3 = outIndex, s1 = inField !_preserveNullAndEmptyArrays \n        [1] limit 1ll \n        [1] coscan \n    right \n        [1] ixseek seekKeyLow = s4 seekKeyHigh = s5 [s8 = indexKey, s6 = recordId, s9 = snapshotId, s7 = indexIdent] [] @\"854072f8-9124-47db-814b-1d7bff666f0c\" @\"att_course_class\" forward \n"
       }
     },
     "rejectedPlans": []
@@ -93,7 +93,7 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 16,
-    "executionTimeMillis": 0,
+    "executionTimeMillis": 1,
     "totalKeysExamined": 311,
     "totalDocsExamined": 311,
     "executionStages": {
@@ -157,7 +157,7 @@
           "spilledBytes": 0,
           "spilledRecords": 0,
           "spilledDataStorageSize": 0,
-          "peakTrackedMemBytes": 3675,
+          "peakTrackedMemBytes": 3430,
           "inputStage": {
             "stage": "extract_field_paths",
             "planNodeId": 5,
@@ -339,25 +339,25 @@
     }
   },
   "queryShapeHash": "F9695ACAF4795F37503568C77B190DB7E2C436B484C99C63545415E69FBEC7AB",
-  "peakTrackedMemBytes": 22207,
+  "peakTrackedMemBytes": 21962,
   "command": {
     "aggregate": "quizAttempts",
     "pipeline": [
       {
         "$match": {
           "courseId": {
-            "$oid": "6b1eb64a36fbe8636e3e805d"
+            "$oid": "6b3579124b301997c414d66a"
           },
           "classId": {
             "$in": [
               {
-                "$oid": "6b1eb64a36fbe8636e3eabc0"
+                "$oid": "6b3579124b301997c41501cd"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3eb097"
+                "$oid": "6b3579124b301997c41506a4"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3eb56e"
+                "$oid": "6b3579124b301997c4150b7b"
               }
             ]
           }
@@ -406,7 +406,7 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "Air-Sofa",
+    "host": "C3PO",
     "port": 27027,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
@@ -427,7 +427,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1797175055,
+        "t": 1798666577,
         "i": 3
       }
     },
@@ -443,7 +443,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1797175055,
+      "t": 1798666577,
       "i": 3
     }
   }

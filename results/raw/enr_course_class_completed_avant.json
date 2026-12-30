@@ -10,7 +10,7 @@
               {
                 "courseId": {
                   "$eq": {
-                    "$oid": "6b1eb64a36fbe8636e3e8c49"
+                    "$oid": "6b3579124b301997c414e256"
                   }
                 }
               },
@@ -23,220 +23,220 @@
                 "classId": {
                   "$in": [
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e944a"
+                      "$oid": "6b3579124b301997c414ea57"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9474"
+                      "$oid": "6b3579124b301997c414ea81"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e949e"
+                      "$oid": "6b3579124b301997c414eaab"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e94c8"
+                      "$oid": "6b3579124b301997c414ead5"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e94f2"
+                      "$oid": "6b3579124b301997c414eaff"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e951c"
+                      "$oid": "6b3579124b301997c414eb29"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9546"
+                      "$oid": "6b3579124b301997c414eb53"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9570"
+                      "$oid": "6b3579124b301997c414eb7d"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e959a"
+                      "$oid": "6b3579124b301997c414eba7"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e95c4"
+                      "$oid": "6b3579124b301997c414ebd1"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e95ee"
+                      "$oid": "6b3579124b301997c414ebfb"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9618"
+                      "$oid": "6b3579124b301997c414ec25"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9642"
+                      "$oid": "6b3579124b301997c414ec4f"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e966c"
+                      "$oid": "6b3579124b301997c414ec79"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9696"
+                      "$oid": "6b3579124b301997c414eca3"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e96c0"
+                      "$oid": "6b3579124b301997c414eccd"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e96ea"
+                      "$oid": "6b3579124b301997c414ecf7"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9714"
+                      "$oid": "6b3579124b301997c414ed21"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e973e"
+                      "$oid": "6b3579124b301997c414ed4b"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9768"
+                      "$oid": "6b3579124b301997c414ed75"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9792"
+                      "$oid": "6b3579124b301997c414ed9f"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e97bc"
+                      "$oid": "6b3579124b301997c414edc9"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e97e6"
+                      "$oid": "6b3579124b301997c414edf3"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9810"
+                      "$oid": "6b3579124b301997c414ee1d"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e983a"
+                      "$oid": "6b3579124b301997c414ee47"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9864"
+                      "$oid": "6b3579124b301997c414ee71"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e988e"
+                      "$oid": "6b3579124b301997c414ee9b"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e98b8"
+                      "$oid": "6b3579124b301997c414eec5"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e98e2"
+                      "$oid": "6b3579124b301997c414eeef"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e990c"
+                      "$oid": "6b3579124b301997c414ef19"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9936"
+                      "$oid": "6b3579124b301997c414ef43"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9960"
+                      "$oid": "6b3579124b301997c414ef6d"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e998a"
+                      "$oid": "6b3579124b301997c414ef97"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e99b4"
+                      "$oid": "6b3579124b301997c414efc1"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e99de"
+                      "$oid": "6b3579124b301997c414efeb"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9a08"
+                      "$oid": "6b3579124b301997c414f015"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9a32"
+                      "$oid": "6b3579124b301997c414f03f"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9a5c"
+                      "$oid": "6b3579124b301997c414f069"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9a86"
+                      "$oid": "6b3579124b301997c414f093"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9ab0"
+                      "$oid": "6b3579124b301997c414f0bd"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9ada"
+                      "$oid": "6b3579124b301997c414f0e7"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9b04"
+                      "$oid": "6b3579124b301997c414f111"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9b2e"
+                      "$oid": "6b3579124b301997c414f13b"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9b58"
+                      "$oid": "6b3579124b301997c414f165"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9b82"
+                      "$oid": "6b3579124b301997c414f18f"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9bac"
+                      "$oid": "6b3579124b301997c414f1b9"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9bd6"
+                      "$oid": "6b3579124b301997c414f1e3"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9c00"
+                      "$oid": "6b3579124b301997c414f20d"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9c2a"
+                      "$oid": "6b3579124b301997c414f237"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9c54"
+                      "$oid": "6b3579124b301997c414f261"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9c7e"
+                      "$oid": "6b3579124b301997c414f28b"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9ca8"
+                      "$oid": "6b3579124b301997c414f2b5"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9cd2"
+                      "$oid": "6b3579124b301997c414f2df"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9cfc"
+                      "$oid": "6b3579124b301997c414f309"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9d26"
+                      "$oid": "6b3579124b301997c414f333"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9d50"
+                      "$oid": "6b3579124b301997c414f35d"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9d7a"
+                      "$oid": "6b3579124b301997c414f387"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9da4"
+                      "$oid": "6b3579124b301997c414f3b1"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9dce"
+                      "$oid": "6b3579124b301997c414f3db"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9df8"
+                      "$oid": "6b3579124b301997c414f405"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9e22"
+                      "$oid": "6b3579124b301997c414f42f"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9e4c"
+                      "$oid": "6b3579124b301997c414f459"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9e76"
+                      "$oid": "6b3579124b301997c414f483"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9ea0"
+                      "$oid": "6b3579124b301997c414f4ad"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9eca"
+                      "$oid": "6b3579124b301997c414f4d7"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9ef4"
+                      "$oid": "6b3579124b301997c414f501"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9f1e"
+                      "$oid": "6b3579124b301997c414f52b"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9f48"
+                      "$oid": "6b3579124b301997c414f555"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9f72"
+                      "$oid": "6b3579124b301997c414f57f"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9f9c"
+                      "$oid": "6b3579124b301997c414f5a9"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9fc6"
+                      "$oid": "6b3579124b301997c414f5d3"
                     },
                     {
-                      "$oid": "6b1eb64a36fbe8636e3e9ff0"
+                      "$oid": "6b3579124b301997c414f5fd"
                     }
                   ]
                 }
@@ -278,7 +278,7 @@
                   {
                     "courseId": {
                       "$eq": {
-                        "$oid": "6b1eb64a36fbe8636e3e8c49"
+                        "$oid": "6b3579124b301997c414e256"
                       }
                     }
                   },
@@ -291,220 +291,220 @@
                     "classId": {
                       "$in": [
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e944a"
+                          "$oid": "6b3579124b301997c414ea57"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9474"
+                          "$oid": "6b3579124b301997c414ea81"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e949e"
+                          "$oid": "6b3579124b301997c414eaab"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e94c8"
+                          "$oid": "6b3579124b301997c414ead5"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e94f2"
+                          "$oid": "6b3579124b301997c414eaff"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e951c"
+                          "$oid": "6b3579124b301997c414eb29"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9546"
+                          "$oid": "6b3579124b301997c414eb53"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9570"
+                          "$oid": "6b3579124b301997c414eb7d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e959a"
+                          "$oid": "6b3579124b301997c414eba7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e95c4"
+                          "$oid": "6b3579124b301997c414ebd1"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e95ee"
+                          "$oid": "6b3579124b301997c414ebfb"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9618"
+                          "$oid": "6b3579124b301997c414ec25"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9642"
+                          "$oid": "6b3579124b301997c414ec4f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e966c"
+                          "$oid": "6b3579124b301997c414ec79"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9696"
+                          "$oid": "6b3579124b301997c414eca3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e96c0"
+                          "$oid": "6b3579124b301997c414eccd"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e96ea"
+                          "$oid": "6b3579124b301997c414ecf7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9714"
+                          "$oid": "6b3579124b301997c414ed21"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e973e"
+                          "$oid": "6b3579124b301997c414ed4b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9768"
+                          "$oid": "6b3579124b301997c414ed75"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9792"
+                          "$oid": "6b3579124b301997c414ed9f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e97bc"
+                          "$oid": "6b3579124b301997c414edc9"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e97e6"
+                          "$oid": "6b3579124b301997c414edf3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9810"
+                          "$oid": "6b3579124b301997c414ee1d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e983a"
+                          "$oid": "6b3579124b301997c414ee47"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9864"
+                          "$oid": "6b3579124b301997c414ee71"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e988e"
+                          "$oid": "6b3579124b301997c414ee9b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e98b8"
+                          "$oid": "6b3579124b301997c414eec5"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e98e2"
+                          "$oid": "6b3579124b301997c414eeef"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e990c"
+                          "$oid": "6b3579124b301997c414ef19"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9936"
+                          "$oid": "6b3579124b301997c414ef43"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9960"
+                          "$oid": "6b3579124b301997c414ef6d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e998a"
+                          "$oid": "6b3579124b301997c414ef97"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e99b4"
+                          "$oid": "6b3579124b301997c414efc1"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e99de"
+                          "$oid": "6b3579124b301997c414efeb"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a08"
+                          "$oid": "6b3579124b301997c414f015"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a32"
+                          "$oid": "6b3579124b301997c414f03f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a5c"
+                          "$oid": "6b3579124b301997c414f069"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a86"
+                          "$oid": "6b3579124b301997c414f093"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ab0"
+                          "$oid": "6b3579124b301997c414f0bd"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ada"
+                          "$oid": "6b3579124b301997c414f0e7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b04"
+                          "$oid": "6b3579124b301997c414f111"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b2e"
+                          "$oid": "6b3579124b301997c414f13b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b58"
+                          "$oid": "6b3579124b301997c414f165"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b82"
+                          "$oid": "6b3579124b301997c414f18f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9bac"
+                          "$oid": "6b3579124b301997c414f1b9"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9bd6"
+                          "$oid": "6b3579124b301997c414f1e3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c00"
+                          "$oid": "6b3579124b301997c414f20d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c2a"
+                          "$oid": "6b3579124b301997c414f237"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c54"
+                          "$oid": "6b3579124b301997c414f261"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c7e"
+                          "$oid": "6b3579124b301997c414f28b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ca8"
+                          "$oid": "6b3579124b301997c414f2b5"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9cd2"
+                          "$oid": "6b3579124b301997c414f2df"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9cfc"
+                          "$oid": "6b3579124b301997c414f309"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9d26"
+                          "$oid": "6b3579124b301997c414f333"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9d50"
+                          "$oid": "6b3579124b301997c414f35d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9d7a"
+                          "$oid": "6b3579124b301997c414f387"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9da4"
+                          "$oid": "6b3579124b301997c414f3b1"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9dce"
+                          "$oid": "6b3579124b301997c414f3db"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9df8"
+                          "$oid": "6b3579124b301997c414f405"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9e22"
+                          "$oid": "6b3579124b301997c414f42f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9e4c"
+                          "$oid": "6b3579124b301997c414f459"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9e76"
+                          "$oid": "6b3579124b301997c414f483"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ea0"
+                          "$oid": "6b3579124b301997c414f4ad"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9eca"
+                          "$oid": "6b3579124b301997c414f4d7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ef4"
+                          "$oid": "6b3579124b301997c414f501"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f1e"
+                          "$oid": "6b3579124b301997c414f52b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f48"
+                          "$oid": "6b3579124b301997c414f555"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f72"
+                          "$oid": "6b3579124b301997c414f57f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f9c"
+                          "$oid": "6b3579124b301997c414f5a9"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9fc6"
+                          "$oid": "6b3579124b301997c414f5d3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ff0"
+                          "$oid": "6b3579124b301997c414f5fd"
                         }
                       ]
                     }
@@ -520,20 +520,20 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 56,
-          "executionTimeMillis": 62,
+          "executionTimeMillis": 135,
           "totalKeysExamined": 0,
           "totalDocsExamined": 229946,
           "executionStages": {
             "isCached": false,
             "stage": "PROJECTION_DEFAULT",
             "nReturned": 56,
-            "executionTimeMillisEstimate": 48,
+            "executionTimeMillisEstimate": 122,
             "works": 229947,
             "advanced": 56,
             "needTime": 229890,
             "needYield": 0,
-            "saveState": 7,
-            "restoreState": 6,
+            "saveState": 11,
+            "restoreState": 10,
             "isEOF": 1,
             "transformBy": {
               "_id": true,
@@ -557,7 +557,7 @@
                   {
                     "courseId": {
                       "$eq": {
-                        "$oid": "6b1eb64a36fbe8636e3e8c49"
+                        "$oid": "6b3579124b301997c414e256"
                       }
                     }
                   },
@@ -570,220 +570,220 @@
                     "classId": {
                       "$in": [
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e944a"
+                          "$oid": "6b3579124b301997c414ea57"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9474"
+                          "$oid": "6b3579124b301997c414ea81"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e949e"
+                          "$oid": "6b3579124b301997c414eaab"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e94c8"
+                          "$oid": "6b3579124b301997c414ead5"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e94f2"
+                          "$oid": "6b3579124b301997c414eaff"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e951c"
+                          "$oid": "6b3579124b301997c414eb29"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9546"
+                          "$oid": "6b3579124b301997c414eb53"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9570"
+                          "$oid": "6b3579124b301997c414eb7d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e959a"
+                          "$oid": "6b3579124b301997c414eba7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e95c4"
+                          "$oid": "6b3579124b301997c414ebd1"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e95ee"
+                          "$oid": "6b3579124b301997c414ebfb"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9618"
+                          "$oid": "6b3579124b301997c414ec25"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9642"
+                          "$oid": "6b3579124b301997c414ec4f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e966c"
+                          "$oid": "6b3579124b301997c414ec79"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9696"
+                          "$oid": "6b3579124b301997c414eca3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e96c0"
+                          "$oid": "6b3579124b301997c414eccd"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e96ea"
+                          "$oid": "6b3579124b301997c414ecf7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9714"
+                          "$oid": "6b3579124b301997c414ed21"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e973e"
+                          "$oid": "6b3579124b301997c414ed4b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9768"
+                          "$oid": "6b3579124b301997c414ed75"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9792"
+                          "$oid": "6b3579124b301997c414ed9f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e97bc"
+                          "$oid": "6b3579124b301997c414edc9"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e97e6"
+                          "$oid": "6b3579124b301997c414edf3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9810"
+                          "$oid": "6b3579124b301997c414ee1d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e983a"
+                          "$oid": "6b3579124b301997c414ee47"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9864"
+                          "$oid": "6b3579124b301997c414ee71"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e988e"
+                          "$oid": "6b3579124b301997c414ee9b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e98b8"
+                          "$oid": "6b3579124b301997c414eec5"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e98e2"
+                          "$oid": "6b3579124b301997c414eeef"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e990c"
+                          "$oid": "6b3579124b301997c414ef19"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9936"
+                          "$oid": "6b3579124b301997c414ef43"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9960"
+                          "$oid": "6b3579124b301997c414ef6d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e998a"
+                          "$oid": "6b3579124b301997c414ef97"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e99b4"
+                          "$oid": "6b3579124b301997c414efc1"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e99de"
+                          "$oid": "6b3579124b301997c414efeb"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a08"
+                          "$oid": "6b3579124b301997c414f015"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a32"
+                          "$oid": "6b3579124b301997c414f03f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a5c"
+                          "$oid": "6b3579124b301997c414f069"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9a86"
+                          "$oid": "6b3579124b301997c414f093"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ab0"
+                          "$oid": "6b3579124b301997c414f0bd"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ada"
+                          "$oid": "6b3579124b301997c414f0e7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b04"
+                          "$oid": "6b3579124b301997c414f111"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b2e"
+                          "$oid": "6b3579124b301997c414f13b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b58"
+                          "$oid": "6b3579124b301997c414f165"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9b82"
+                          "$oid": "6b3579124b301997c414f18f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9bac"
+                          "$oid": "6b3579124b301997c414f1b9"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9bd6"
+                          "$oid": "6b3579124b301997c414f1e3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c00"
+                          "$oid": "6b3579124b301997c414f20d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c2a"
+                          "$oid": "6b3579124b301997c414f237"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c54"
+                          "$oid": "6b3579124b301997c414f261"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9c7e"
+                          "$oid": "6b3579124b301997c414f28b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ca8"
+                          "$oid": "6b3579124b301997c414f2b5"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9cd2"
+                          "$oid": "6b3579124b301997c414f2df"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9cfc"
+                          "$oid": "6b3579124b301997c414f309"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9d26"
+                          "$oid": "6b3579124b301997c414f333"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9d50"
+                          "$oid": "6b3579124b301997c414f35d"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9d7a"
+                          "$oid": "6b3579124b301997c414f387"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9da4"
+                          "$oid": "6b3579124b301997c414f3b1"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9dce"
+                          "$oid": "6b3579124b301997c414f3db"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9df8"
+                          "$oid": "6b3579124b301997c414f405"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9e22"
+                          "$oid": "6b3579124b301997c414f42f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9e4c"
+                          "$oid": "6b3579124b301997c414f459"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9e76"
+                          "$oid": "6b3579124b301997c414f483"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ea0"
+                          "$oid": "6b3579124b301997c414f4ad"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9eca"
+                          "$oid": "6b3579124b301997c414f4d7"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ef4"
+                          "$oid": "6b3579124b301997c414f501"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f1e"
+                          "$oid": "6b3579124b301997c414f52b"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f48"
+                          "$oid": "6b3579124b301997c414f555"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f72"
+                          "$oid": "6b3579124b301997c414f57f"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9f9c"
+                          "$oid": "6b3579124b301997c414f5a9"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9fc6"
+                          "$oid": "6b3579124b301997c414f5d3"
                         },
                         {
-                          "$oid": "6b1eb64a36fbe8636e3e9ff0"
+                          "$oid": "6b3579124b301997c414f5fd"
                         }
                       ]
                     }
@@ -791,13 +791,13 @@
                 ]
               },
               "nReturned": 56,
-              "executionTimeMillisEstimate": 36,
+              "executionTimeMillisEstimate": 122,
               "works": 229947,
               "advanced": 56,
               "needTime": 229890,
               "needYield": 0,
-              "saveState": 7,
-              "restoreState": 6,
+              "saveState": 11,
+              "restoreState": 10,
               "isEOF": 1,
               "nss": "elearning.enrollments",
               "direction": "forward",
@@ -807,7 +807,7 @@
         }
       },
       "nReturned": 56,
-      "executionTimeMillisEstimate": 52
+      "executionTimeMillisEstimate": 135
     },
     {
       "$match": {
@@ -825,12 +825,12 @@
         ]
       },
       "nReturned": 48,
-      "executionTimeMillisEstimate": 52
+      "executionTimeMillisEstimate": 135
     }
   ],
   "queryShapeHash": "BAB29F7B7F8C9BDC5ADE9DFA7A08AB8BDC32F99A38CF21925FB504D4961AE0D3",
   "serverInfo": {
-    "host": "Air-Sofa",
+    "host": "C3PO",
     "port": 27027,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
@@ -853,225 +853,225 @@
       {
         "$match": {
           "courseId": {
-            "$oid": "6b1eb64a36fbe8636e3e8c49"
+            "$oid": "6b3579124b301997c414e256"
           },
           "classId": {
             "$in": [
               {
-                "$oid": "6b1eb64a36fbe8636e3e944a"
+                "$oid": "6b3579124b301997c414ea57"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9474"
+                "$oid": "6b3579124b301997c414ea81"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e949e"
+                "$oid": "6b3579124b301997c414eaab"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e94c8"
+                "$oid": "6b3579124b301997c414ead5"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e94f2"
+                "$oid": "6b3579124b301997c414eaff"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e951c"
+                "$oid": "6b3579124b301997c414eb29"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9546"
+                "$oid": "6b3579124b301997c414eb53"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9570"
+                "$oid": "6b3579124b301997c414eb7d"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e959a"
+                "$oid": "6b3579124b301997c414eba7"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e95c4"
+                "$oid": "6b3579124b301997c414ebd1"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e95ee"
+                "$oid": "6b3579124b301997c414ebfb"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9618"
+                "$oid": "6b3579124b301997c414ec25"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9642"
+                "$oid": "6b3579124b301997c414ec4f"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e966c"
+                "$oid": "6b3579124b301997c414ec79"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9696"
+                "$oid": "6b3579124b301997c414eca3"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e96c0"
+                "$oid": "6b3579124b301997c414eccd"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e96ea"
+                "$oid": "6b3579124b301997c414ecf7"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9714"
+                "$oid": "6b3579124b301997c414ed21"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e973e"
+                "$oid": "6b3579124b301997c414ed4b"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9768"
+                "$oid": "6b3579124b301997c414ed75"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9792"
+                "$oid": "6b3579124b301997c414ed9f"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e97bc"
+                "$oid": "6b3579124b301997c414edc9"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e97e6"
+                "$oid": "6b3579124b301997c414edf3"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9810"
+                "$oid": "6b3579124b301997c414ee1d"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e983a"
+                "$oid": "6b3579124b301997c414ee47"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9864"
+                "$oid": "6b3579124b301997c414ee71"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e988e"
+                "$oid": "6b3579124b301997c414ee9b"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e98b8"
+                "$oid": "6b3579124b301997c414eec5"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e98e2"
+                "$oid": "6b3579124b301997c414eeef"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e990c"
+                "$oid": "6b3579124b301997c414ef19"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9936"
+                "$oid": "6b3579124b301997c414ef43"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9960"
+                "$oid": "6b3579124b301997c414ef6d"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e998a"
+                "$oid": "6b3579124b301997c414ef97"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e99b4"
+                "$oid": "6b3579124b301997c414efc1"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e99de"
+                "$oid": "6b3579124b301997c414efeb"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9a08"
+                "$oid": "6b3579124b301997c414f015"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9a32"
+                "$oid": "6b3579124b301997c414f03f"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9a5c"
+                "$oid": "6b3579124b301997c414f069"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9a86"
+                "$oid": "6b3579124b301997c414f093"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9ab0"
+                "$oid": "6b3579124b301997c414f0bd"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9ada"
+                "$oid": "6b3579124b301997c414f0e7"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9b04"
+                "$oid": "6b3579124b301997c414f111"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9b2e"
+                "$oid": "6b3579124b301997c414f13b"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9b58"
+                "$oid": "6b3579124b301997c414f165"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9b82"
+                "$oid": "6b3579124b301997c414f18f"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9bac"
+                "$oid": "6b3579124b301997c414f1b9"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9bd6"
+                "$oid": "6b3579124b301997c414f1e3"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9c00"
+                "$oid": "6b3579124b301997c414f20d"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9c2a"
+                "$oid": "6b3579124b301997c414f237"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9c54"
+                "$oid": "6b3579124b301997c414f261"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9c7e"
+                "$oid": "6b3579124b301997c414f28b"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9ca8"
+                "$oid": "6b3579124b301997c414f2b5"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9cd2"
+                "$oid": "6b3579124b301997c414f2df"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9cfc"
+                "$oid": "6b3579124b301997c414f309"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9d26"
+                "$oid": "6b3579124b301997c414f333"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9d50"
+                "$oid": "6b3579124b301997c414f35d"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9d7a"
+                "$oid": "6b3579124b301997c414f387"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9da4"
+                "$oid": "6b3579124b301997c414f3b1"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9dce"
+                "$oid": "6b3579124b301997c414f3db"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9df8"
+                "$oid": "6b3579124b301997c414f405"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9e22"
+                "$oid": "6b3579124b301997c414f42f"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9e4c"
+                "$oid": "6b3579124b301997c414f459"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9e76"
+                "$oid": "6b3579124b301997c414f483"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9ea0"
+                "$oid": "6b3579124b301997c414f4ad"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9eca"
+                "$oid": "6b3579124b301997c414f4d7"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9ef4"
+                "$oid": "6b3579124b301997c414f501"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9f1e"
+                "$oid": "6b3579124b301997c414f52b"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9f48"
+                "$oid": "6b3579124b301997c414f555"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9f72"
+                "$oid": "6b3579124b301997c414f57f"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9f9c"
+                "$oid": "6b3579124b301997c414f5a9"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9fc6"
+                "$oid": "6b3579124b301997c414f5d3"
               },
               {
-                "$oid": "6b1eb64a36fbe8636e3e9ff0"
+                "$oid": "6b3579124b301997c414f5fd"
               }
             ]
           },
@@ -1106,8 +1106,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1797175053,
-        "i": 11
+        "t": 1798666573,
+        "i": 3
       }
     },
     "signature": {
@@ -1122,8 +1122,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1797175053,
-      "i": 11
+      "t": 1798666573,
+      "i": 3
     }
   }
 }

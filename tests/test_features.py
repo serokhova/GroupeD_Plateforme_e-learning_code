@@ -73,6 +73,51 @@ def test_f2_catalog(api):
     assert api.get("/api/courses?level=CP").status_code == 400
 
 
+# ------------------------------------------------------------------ requêtes / index
+def _plan_stages(node, acc=None):
+    acc = [] if acc is None else acc
+    if isinstance(node, dict):
+        if "stage" in node:
+            acc.append(node["stage"])
+        for v in node.values():
+            _plan_stages(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            _plan_stages(v, acc)
+    return acc
+
+
+def test_query_indexes_exist_and_serve_plans(db):
+    """Index de la review requêtes : présents, et plans sans SORT/COLLSCAN ciblés."""
+    names = {coll: set(db[coll].index_information()) for coll in
+             ("courses", "classes", "lessons", "comments")}
+    assert "crs_level_status_optional_subject" in names["courses"]
+    assert "cls_teachings_professor_course" in names["classes"]
+    assert "les_id_course" in names["lessons"]
+    assert "com_course_created" in names["comments"]
+
+    raw = db.command("explain", {"find": "courses",
+                                 "filter": {"level": "3e", "status": "published"},
+                                 "sort": {"isOptional": 1, "subject": 1}},
+                     verbosity="executionStats")
+    assert "SORT" not in _plan_stages(raw["queryPlanner"]["winningPlan"])
+
+    lesson = db.lessons.find_one({}, {"courseId": 1})
+    raw = db.command("explain", {"find": "lessons",
+                                 "filter": {"_id": lesson["_id"], "courseId": lesson["courseId"]},
+                                 "projection": {"_id": 1}, "limit": 1},
+                     verbosity="executionStats")
+    assert raw["executionStats"]["totalDocsExamined"] == 0
+
+    course_id = db.comments.find_one({}, {"courseId": 1})["courseId"]
+    raw = db.command("explain", {"find": "comments", "filter": {"courseId": course_id},
+                                 "sort": {"createdAt": -1}, "limit": 5},
+                     verbosity="executionStats")
+    stages = _plan_stages(raw["queryPlanner"]["winningPlan"])
+    assert "COLLSCAN" not in stages and "SORT" not in stages
+    assert raw["executionStats"]["totalDocsExamined"] <= 5
+
+
 # ------------------------------------------------------------------ F3
 def test_f3_overview_with_progress(db, api):
     e = db.enrollments.find_one({"progressPercent": {"$gt": 0, "$lt": 100}})
@@ -277,3 +322,66 @@ def test_content_update_keeps_answers(db, monkeypatch):
     before, attempts = key(), db.quizAttempts.count_documents({})
     contenu.main()
     assert key() == before and db.quizAttempts.count_documents({}) == attempts
+
+
+# ------------------------------------------------------------------ durcissement
+def test_f7_parse_answers_rejects_bool_and_duplicates():
+    for bad in ([{"questionId": True, "selected": [0]}],
+                [{"questionId": 1, "selected": [True]}],
+                [{"questionId": 1, "selected": [0]}, {"questionId": 1, "selected": [1]}],
+                [{"questionId": 1, "selected": [0, 0]}]):
+        with pytest.raises(F.FeatureError):
+            F._parse_answers(bad)
+
+
+def test_f7_rejects_unknown_question_and_choice_out_of_range(db, api):
+    e = db.enrollments.find_one({"type": "mandatory", "quizResults": []})
+    course = db.courses.find_one({"_id": e["courseId"]})
+    quiz = db.quizzes.find_one({"_id": course["modules"][0]["quizId"]})
+    url = f"/api/quizzes/{quiz['_id']}/attempts"
+    before = db.quizAttempts.count_documents({"studentId": e["studentId"], "quizId": quiz["_id"]})
+    r = api.post(url, json={"studentId": str(e["studentId"]),
+                            "answers": [{"questionId": 9999, "selected": [0]}]})
+    assert r.status_code == 400
+    q0 = quiz["questions"][0]
+    r = api.post(url, json={"studentId": str(e["studentId"]),
+                            "answers": [{"questionId": q0["questionId"],
+                                         "selected": [len(q0["choices"])]}]})
+    assert r.status_code == 400
+    assert db.quizAttempts.count_documents(
+        {"studentId": e["studentId"], "quizId": quiz["_id"]}) == before
+
+
+def test_f8_deleted_course_is_404(db, api):
+    from bson import ObjectId
+    prof, gone = ObjectId(), ObjectId()
+    inserted = db.classes.insert_one({"name": "classe orpheline (test)", "level": "3e",
+                                      "teachings": [{"professorId": prof, "courseId": gone}]}).inserted_id
+    try:
+        r = api.get(f"/api/professors/{prof}/courses/{gone}/dashboard")
+        assert r.status_code == 404 and "introuvable" in r.json["error"]
+    finally:
+        db.classes.delete_one({"_id": inserted})
+
+
+def test_f9_deleted_student_is_404_and_writes_nothing(db, api):
+    from bson import ObjectId
+    e = dict(db.enrollments.find_one())
+    e["_id"], e["studentId"] = ObjectId(), ObjectId()
+    db.enrollments.insert_one(e)
+    try:
+        before = db.comments.count_documents({"courseId": e["courseId"]})
+        r = api.post(f"/api/courses/{e['courseId']}/comments",
+                     json={"studentId": str(e["studentId"]), "text": "Commentaire orphelin"})
+        assert r.status_code == 404
+        assert db.comments.count_documents({"courseId": e["courseId"]}) == before
+    finally:
+        db.enrollments.delete_one({"_id": e["_id"]})
+
+
+def test_api_unexpected_error_is_json_500(api, monkeypatch):
+    def boom(*args, **kwargs):
+        raise RuntimeError("panne simulée")
+    monkeypatch.setattr(F, "f2_catalog", boom)
+    r = api.get("/api/courses?level=3e")
+    assert r.status_code == 500 and r.json == {"error": "erreur interne"}
