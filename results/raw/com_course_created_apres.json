@@ -1,0 +1,192 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.comments",
+    "parsedQuery": {
+      "courseId": {
+        "$eq": {
+          "$oid": "6b3579124b301997c414d4ff"
+        }
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "CB0BB216",
+    "planCacheShapeHash": "CB0BB216",
+    "planCacheKey": "F028CDAD",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 5,
+      "inputStage": {
+        "stage": "FETCH",
+        "nss": "elearning.comments",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "elearning.comments",
+          "keyPattern": {
+            "courseId": 1,
+            "createdAt": -1
+          },
+          "indexName": "com_course_created",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "courseId": [],
+            "createdAt": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "courseId": [
+              "[ObjectId('6b3579124b301997c414d4ff'), ObjectId('6b3579124b301997c414d4ff')]"
+            ],
+            "createdAt": [
+              "[MaxKey, MinKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 5,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 5,
+    "totalDocsExamined": 5,
+    "executionStages": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "nReturned": 5,
+      "executionTimeMillisEstimate": 0,
+      "works": 6,
+      "advanced": 5,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "limitAmount": 5,
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 5,
+        "executionTimeMillisEstimate": 0,
+        "works": 5,
+        "advanced": 5,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "nss": "elearning.comments",
+        "docsExamined": 5,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 5,
+          "executionTimeMillisEstimate": 0,
+          "works": 5,
+          "advanced": 5,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "nss": "elearning.comments",
+          "keyPattern": {
+            "courseId": 1,
+            "createdAt": -1
+          },
+          "indexName": "com_course_created",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "courseId": [],
+            "createdAt": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "courseId": [
+              "[ObjectId('6b3579124b301997c414d4ff'), ObjectId('6b3579124b301997c414d4ff')]"
+            ],
+            "createdAt": [
+              "[MaxKey, MinKey]"
+            ]
+          },
+          "keysExamined": 5,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "peakTrackedMemBytes": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "EED50D2CEFF28BC2313B2012D22A454B0348FD349067D900C22588AD68EADBA3",
+  "command": {
+    "find": "comments",
+    "filter": {
+      "courseId": {
+        "$oid": "6b3579124b301997c414d4ff"
+      }
+    },
+    "sort": {
+      "createdAt": -1
+    },
+    "limit": 5,
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "C3PO",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798666579,
+        "i": 15
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798666579,
+      "i": 15
+    }
+  }
+}

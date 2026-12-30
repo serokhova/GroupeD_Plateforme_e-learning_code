@@ -1,0 +1,194 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.classes",
+    "parsedQuery": {
+      "teachings": {
+        "$elemMatch": {
+          "$and": [
+            {
+              "courseId": {
+                "$eq": {
+                  "$oid": "6b3579124b301997c414d66a"
+                }
+              }
+            },
+            {
+              "professorId": {
+                "$eq": {
+                  "$oid": "6b3579124b301997c414cff5"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "58163615",
+    "planCacheShapeHash": "58163615",
+    "planCacheKey": "93BD95EC",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "name": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "teachings": {
+            "$elemMatch": {
+              "$and": [
+                {
+                  "courseId": {
+                    "$eq": {
+                      "$oid": "6b3579124b301997c414d66a"
+                    }
+                  }
+                },
+                {
+                  "professorId": {
+                    "$eq": {
+                      "$oid": "6b3579124b301997c414cff5"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "nss": "elearning.classes",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 3,
+    "executionTimeMillis": 1,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 1000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 0,
+      "works": 1001,
+      "advanced": 3,
+      "needTime": 997,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "name": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "teachings": {
+            "$elemMatch": {
+              "$and": [
+                {
+                  "courseId": {
+                    "$eq": {
+                      "$oid": "6b3579124b301997c414d66a"
+                    }
+                  }
+                },
+                {
+                  "professorId": {
+                    "$eq": {
+                      "$oid": "6b3579124b301997c414cff5"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "nReturned": 3,
+        "executionTimeMillisEstimate": 0,
+        "works": 1001,
+        "advanced": 3,
+        "needTime": 997,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "elearning.classes",
+        "direction": "forward",
+        "docsExamined": 1000
+      }
+    }
+  },
+  "queryShapeHash": "60C4F03D51CFC57B4BDBF05CD2AD2721BE07B644D774B969F73D0FEBE5975FCF",
+  "command": {
+    "find": "classes",
+    "filter": {
+      "teachings": {
+        "$elemMatch": {
+          "professorId": {
+            "$oid": "6b3579124b301997c414cff5"
+          },
+          "courseId": {
+            "$oid": "6b3579124b301997c414d66a"
+          }
+        }
+      }
+    },
+    "projection": {
+      "name": 1
+    },
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "C3PO",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798666578,
+        "i": 8
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798666578,
+      "i": 8
+    }
+  }
+}

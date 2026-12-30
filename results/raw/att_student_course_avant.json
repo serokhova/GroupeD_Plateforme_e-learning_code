@@ -7,14 +7,14 @@
         {
           "courseId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3e91c1"
+              "$oid": "6b3579124b301997c414e7ce"
             }
           }
         },
         {
           "studentId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3e944b"
+              "$oid": "6b3579124b301997c414ea58"
             }
           }
         }
@@ -37,7 +37,7 @@
         "filter": {
           "studentId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3e944b"
+              "$oid": "6b3579124b301997c414ea58"
             }
           }
         },
@@ -62,7 +62,7 @@
           "direction": "forward",
           "indexBounds": {
             "courseId": [
-              "[ObjectId('6b1eb64a36fbe8636e3e91c1'), ObjectId('6b1eb64a36fbe8636e3e91c1')]"
+              "[ObjectId('6b3579124b301997c414e7ce'), ObjectId('6b3579124b301997c414e7ce')]"
             ],
             "classId": [
               "[MinKey, MaxKey]"
@@ -76,14 +76,14 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 0,
-    "executionTimeMillis": 2,
+    "executionTimeMillis": 5,
     "totalKeysExamined": 4196,
     "totalDocsExamined": 4196,
     "executionStages": {
       "isCached": false,
       "stage": "BATCHED_DELETE",
       "nReturned": 0,
-      "executionTimeMillisEstimate": 0,
+      "executionTimeMillisEstimate": 3,
       "works": 4197,
       "advanced": 0,
       "needTime": 4196,
@@ -97,12 +97,12 @@
         "filter": {
           "studentId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3e944b"
+              "$oid": "6b3579124b301997c414ea58"
             }
           }
         },
         "nReturned": 7,
-        "executionTimeMillisEstimate": 0,
+        "executionTimeMillisEstimate": 3,
         "works": 4197,
         "advanced": 7,
         "needTime": 4189,
@@ -142,7 +142,7 @@
           "direction": "forward",
           "indexBounds": {
             "courseId": [
-              "[ObjectId('6b1eb64a36fbe8636e3e91c1'), ObjectId('6b1eb64a36fbe8636e3e91c1')]"
+              "[ObjectId('6b3579124b301997c414e7ce'), ObjectId('6b3579124b301997c414e7ce')]"
             ],
             "classId": [
               "[MinKey, MaxKey]"
@@ -163,10 +163,10 @@
       {
         "q": {
           "studentId": {
-            "$oid": "6b1eb64a36fbe8636e3e944b"
+            "$oid": "6b3579124b301997c414ea58"
           },
           "courseId": {
-            "$oid": "6b1eb64a36fbe8636e3e91c1"
+            "$oid": "6b3579124b301997c414e7ce"
           }
         },
         "limit": 0
@@ -175,7 +175,7 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "Air-Sofa",
+    "host": "C3PO",
     "port": 27027,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
@@ -196,7 +196,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1797175055,
+        "t": 1798666577,
         "i": 3
       }
     },
@@ -212,7 +212,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1797175055,
+      "t": 1798666577,
       "i": 3
     }
   }

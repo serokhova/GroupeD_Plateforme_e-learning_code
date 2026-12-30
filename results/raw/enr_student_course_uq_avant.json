@@ -7,14 +7,14 @@
         {
           "courseId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3e8424"
+              "$oid": "6b3579124b301997c414da31"
             }
           }
         },
         {
           "studentId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3ebd44"
+              "$oid": "6b3579124b301997c4151351"
             }
           }
         }
@@ -46,14 +46,14 @@
               {
                 "courseId": {
                   "$eq": {
-                    "$oid": "6b1eb64a36fbe8636e3e8424"
+                    "$oid": "6b3579124b301997c414da31"
                   }
                 }
               },
               {
                 "studentId": {
                   "$eq": {
-                    "$oid": "6b1eb64a36fbe8636e3ebd44"
+                    "$oid": "6b3579124b301997c4151351"
                   }
                 }
               }
@@ -69,32 +69,32 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 1,
-    "executionTimeMillis": 37,
+    "executionTimeMillis": 72,
     "totalKeysExamined": 0,
     "totalDocsExamined": 114974,
     "executionStages": {
       "isCached": false,
       "stage": "LIMIT",
       "nReturned": 1,
-      "executionTimeMillisEstimate": 36,
+      "executionTimeMillisEstimate": 70,
       "works": 114975,
       "advanced": 1,
       "needTime": 114973,
       "needYield": 0,
-      "saveState": 3,
-      "restoreState": 3,
+      "saveState": 4,
+      "restoreState": 4,
       "isEOF": 1,
       "limitAmount": 1,
       "inputStage": {
         "stage": "PROJECTION_SIMPLE",
         "nReturned": 1,
-        "executionTimeMillisEstimate": 36,
+        "executionTimeMillisEstimate": 70,
         "works": 114974,
         "advanced": 1,
         "needTime": 114973,
         "needYield": 0,
-        "saveState": 3,
-        "restoreState": 3,
+        "saveState": 4,
+        "restoreState": 4,
         "isEOF": 0,
         "transformBy": {
           "progressPercent": 1,
@@ -107,27 +107,27 @@
               {
                 "courseId": {
                   "$eq": {
-                    "$oid": "6b1eb64a36fbe8636e3e8424"
+                    "$oid": "6b3579124b301997c414da31"
                   }
                 }
               },
               {
                 "studentId": {
                   "$eq": {
-                    "$oid": "6b1eb64a36fbe8636e3ebd44"
+                    "$oid": "6b3579124b301997c4151351"
                   }
                 }
               }
             ]
           },
           "nReturned": 1,
-          "executionTimeMillisEstimate": 12,
+          "executionTimeMillisEstimate": 57,
           "works": 114974,
           "advanced": 1,
           "needTime": 114973,
           "needYield": 0,
-          "saveState": 3,
-          "restoreState": 3,
+          "saveState": 4,
+          "restoreState": 4,
           "isEOF": 0,
           "nss": "elearning.enrollments",
           "direction": "forward",
@@ -141,10 +141,10 @@
     "find": "enrollments",
     "filter": {
       "studentId": {
-        "$oid": "6b1eb64a36fbe8636e3ebd44"
+        "$oid": "6b3579124b301997c4151351"
       },
       "courseId": {
-        "$oid": "6b1eb64a36fbe8636e3e8424"
+        "$oid": "6b3579124b301997c414da31"
       }
     },
     "projection": {
@@ -155,7 +155,7 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "Air-Sofa",
+    "host": "C3PO",
     "port": 27027,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
@@ -176,8 +176,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1797175053,
-        "i": 6
+        "t": 1798666569,
+        "i": 133
       }
     },
     "signature": {
@@ -192,8 +192,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1797175053,
-      "i": 6
+      "t": 1798666569,
+      "i": 133
     }
   }
 }

@@ -7,14 +7,14 @@
         {
           "courseId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3e8424"
+              "$oid": "6b3579124b301997c414da31"
             }
           }
         },
         {
           "studentId": {
             "$eq": {
-              "$oid": "6b1eb64a36fbe8636e3ebd44"
+              "$oid": "6b3579124b301997c4151351"
             }
           }
         }
@@ -62,10 +62,10 @@
             "direction": "forward",
             "indexBounds": {
               "studentId": [
-                "[ObjectId('6b1eb64a36fbe8636e3ebd44'), ObjectId('6b1eb64a36fbe8636e3ebd44')]"
+                "[ObjectId('6b3579124b301997c4151351'), ObjectId('6b3579124b301997c4151351')]"
               ],
               "courseId": [
-                "[ObjectId('6b1eb64a36fbe8636e3e8424'), ObjectId('6b1eb64a36fbe8636e3e8424')]"
+                "[ObjectId('6b3579124b301997c414da31'), ObjectId('6b3579124b301997c414da31')]"
               ]
             }
           }
@@ -151,10 +151,10 @@
             "direction": "forward",
             "indexBounds": {
               "studentId": [
-                "[ObjectId('6b1eb64a36fbe8636e3ebd44'), ObjectId('6b1eb64a36fbe8636e3ebd44')]"
+                "[ObjectId('6b3579124b301997c4151351'), ObjectId('6b3579124b301997c4151351')]"
               ],
               "courseId": [
-                "[ObjectId('6b1eb64a36fbe8636e3e8424'), ObjectId('6b1eb64a36fbe8636e3e8424')]"
+                "[ObjectId('6b3579124b301997c414da31'), ObjectId('6b3579124b301997c414da31')]"
               ]
             },
             "keysExamined": 1,
@@ -172,10 +172,10 @@
     "find": "enrollments",
     "filter": {
       "studentId": {
-        "$oid": "6b1eb64a36fbe8636e3ebd44"
+        "$oid": "6b3579124b301997c4151351"
       },
       "courseId": {
-        "$oid": "6b1eb64a36fbe8636e3e8424"
+        "$oid": "6b3579124b301997c414da31"
       }
     },
     "projection": {
@@ -186,7 +186,7 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "Air-Sofa",
+    "host": "C3PO",
     "port": 27027,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
@@ -207,8 +207,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1797175053,
-        "i": 11
+        "t": 1798666573,
+        "i": 3
       }
     },
     "signature": {
@@ -223,8 +223,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1797175053,
-      "i": 11
+      "t": 1798666573,
+      "i": 3
     }
   }
 }

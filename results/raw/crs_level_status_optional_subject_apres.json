@@ -1,0 +1,240 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "elearning.courses",
+    "parsedQuery": {
+      "$and": [
+        {
+          "level": {
+            "$eq": "3e"
+          }
+        },
+        {
+          "status": {
+            "$eq": "published"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "2A0AC4CE",
+    "planCacheShapeHash": "2A0AC4CE",
+    "planCacheKey": "17BCCF7D",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "title": 1,
+        "subject": 1,
+        "isOptional": 1,
+        "hasCertificate": 1,
+        "professors.name": 1,
+        "lessonCount": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nss": "elearning.courses",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "elearning.courses",
+          "keyPattern": {
+            "level": 1,
+            "status": 1,
+            "isOptional": 1,
+            "subject": 1
+          },
+          "indexName": "crs_level_status_optional_subject",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "level": [],
+            "status": [],
+            "isOptional": [],
+            "subject": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "level": [
+              "[\"3e\", \"3e\"]"
+            ],
+            "status": [
+              "[\"published\", \"published\"]"
+            ],
+            "isOptional": [
+              "[MinKey, MaxKey]"
+            ],
+            "subject": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 14,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 14,
+    "totalDocsExamined": 14,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 14,
+      "executionTimeMillisEstimate": 0,
+      "works": 15,
+      "advanced": 14,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "title": 1,
+        "subject": 1,
+        "isOptional": 1,
+        "hasCertificate": 1,
+        "professors.name": 1,
+        "lessonCount": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 14,
+        "executionTimeMillisEstimate": 0,
+        "works": 15,
+        "advanced": 14,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "elearning.courses",
+        "docsExamined": 14,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 14,
+          "executionTimeMillisEstimate": 0,
+          "works": 15,
+          "advanced": 14,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "nss": "elearning.courses",
+          "keyPattern": {
+            "level": 1,
+            "status": 1,
+            "isOptional": 1,
+            "subject": 1
+          },
+          "indexName": "crs_level_status_optional_subject",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "level": [],
+            "status": [],
+            "isOptional": [],
+            "subject": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "level": [
+              "[\"3e\", \"3e\"]"
+            ],
+            "status": [
+              "[\"published\", \"published\"]"
+            ],
+            "isOptional": [
+              "[MinKey, MaxKey]"
+            ],
+            "subject": [
+              "[MinKey, MaxKey]"
+            ]
+          },
+          "keysExamined": 14,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "peakTrackedMemBytes": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "9E2C77FE5E14DF379F8D143FE467DF1C084290E8CF56D138CA5E1B87EF8E57D0",
+  "command": {
+    "find": "courses",
+    "filter": {
+      "level": "3e",
+      "status": "published"
+    },
+    "projection": {
+      "title": 1,
+      "subject": 1,
+      "isOptional": 1,
+      "hasCertificate": 1,
+      "professors.name": 1,
+      "lessonCount": 1
+    },
+    "sort": {
+      "isOptional": 1,
+      "subject": 1
+    },
+    "$db": "elearning"
+  },
+  "serverInfo": {
+    "host": "C3PO",
+    "port": 27027,
+    "version": "8.3.11",
+    "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798666578,
+        "i": 8
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798666578,
+      "i": 8
+    }
+  }
+}

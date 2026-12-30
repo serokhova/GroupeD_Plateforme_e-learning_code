@@ -355,10 +355,13 @@ def test_f7_rejects_unknown_question_and_choice_out_of_range(db, api):
 def test_f8_deleted_course_is_404(db, api):
     from bson import ObjectId
     prof, gone = ObjectId(), ObjectId()
-    db.classes.insert_one({"name": "classe orpheline (test)", "level": "3e",
-                           "teachings": [{"professorId": prof, "courseId": gone}]})
-    r = api.get(f"/api/professors/{prof}/courses/{gone}/dashboard")
-    assert r.status_code == 404 and "introuvable" in r.json["error"]
+    inserted = db.classes.insert_one({"name": "classe orpheline (test)", "level": "3e",
+                                      "teachings": [{"professorId": prof, "courseId": gone}]}).inserted_id
+    try:
+        r = api.get(f"/api/professors/{prof}/courses/{gone}/dashboard")
+        assert r.status_code == 404 and "introuvable" in r.json["error"]
+    finally:
+        db.classes.delete_one({"_id": inserted})
 
 
 def test_f9_deleted_student_is_404_and_writes_nothing(db, api):
@@ -366,11 +369,14 @@ def test_f9_deleted_student_is_404_and_writes_nothing(db, api):
     e = dict(db.enrollments.find_one())
     e["_id"], e["studentId"] = ObjectId(), ObjectId()
     db.enrollments.insert_one(e)
-    before = db.comments.count_documents({"courseId": e["courseId"]})
-    r = api.post(f"/api/courses/{e['courseId']}/comments",
-                 json={"studentId": str(e["studentId"]), "text": "Commentaire orphelin"})
-    assert r.status_code == 404
-    assert db.comments.count_documents({"courseId": e["courseId"]}) == before
+    try:
+        before = db.comments.count_documents({"courseId": e["courseId"]})
+        r = api.post(f"/api/courses/{e['courseId']}/comments",
+                     json={"studentId": str(e["studentId"]), "text": "Commentaire orphelin"})
+        assert r.status_code == 404
+        assert db.comments.count_documents({"courseId": e["courseId"]}) == before
+    finally:
+        db.enrollments.delete_one({"_id": e["_id"]})
 
 
 def test_api_unexpected_error_is_json_500(api, monkeypatch):
