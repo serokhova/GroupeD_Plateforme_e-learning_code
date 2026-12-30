@@ -385,3 +385,178 @@ def test_api_unexpected_error_is_json_500(api, monkeypatch):
     monkeypatch.setattr(F, "f2_catalog", boom)
     r = api.get("/api/courses?level=3e")
     assert r.status_code == 500 and r.json == {"error": "erreur interne"}
+
+
+# ------------------------------------------------------------------ Schema Versioning v2
+def _make_v2_quiz(course_id, module_id):
+    from bson import ObjectId
+    return {
+        "_id": ObjectId(),
+        "schemaVersion": 2,
+        "courseId": course_id,
+        "moduleId": module_id,
+        "title": "Quiz v2 (test)",
+        "passingScore": 60,
+        "timeLimitMin": 15,
+        "maxAttempts": 3,
+        "questions": [
+            {
+                "questionId": 1,
+                "type": "single",
+                "points": 1,
+                "text": "Choix correct ?",
+                "explanation": "Explication Q1",
+                "choices": [
+                    {"label": "Bonne", "isCorrect": True},
+                    {"label": "Mauvaise", "isCorrect": False},
+                ],
+            },
+            {
+                "questionId": 2,
+                "type": "numeric",
+                "points": 1,
+                "text": "Combien vaut 3 x 4 ?",
+                "unit": "cm",
+                "correctValue": 12,
+                "tolerance": 0.1,
+                "partialTolerance": 0.5,
+                "explanation": "3 x 4 = 12",
+            },
+        ],
+    }
+
+
+def test_f6_v2_hides_numeric_answers(db, api):
+    course = db.courses.find_one()
+    quiz = _make_v2_quiz(course["_id"], course["modules"][0]["moduleId"])
+    db.quizzes.insert_one(quiz)
+    try:
+        r = api.get(f"/api/quizzes/{quiz['_id']}")
+        assert r.status_code == 200
+        assert r.json["schemaVersion"] == 2
+        q1, q2 = r.json["questions"]
+        assert "explanation" not in q1
+        assert all("isCorrect" not in c for c in q1["choices"])
+        assert q2["type"] == "numeric" and q2["unit"] == "cm"
+        assert "choices" not in q2
+        for secret in ("explanation", "correctValue", "tolerance", "partialTolerance"):
+            assert secret not in q2
+    finally:
+        db.quizzes.delete_one({"_id": quiz["_id"]})
+
+
+def test_f7_v2_numeric_scoring_and_coexistence(db, api):
+    e = db.enrollments.find_one({"type": "mandatory"})
+    course = db.courses.find_one({"_id": e["courseId"]})
+    cls = db.classes.find_one({"_id": e["classId"]})
+    t = next(t for t in cls["teachings"] if t["courseId"] == e["courseId"])
+    quiz = _make_v2_quiz(course["_id"], course["modules"][0]["moduleId"])
+    db.quizzes.insert_one(quiz)
+    url = f"/api/quizzes/{quiz['_id']}/attempts"
+    try:
+        r1 = api.post(url, json={"studentId": str(e["studentId"]), "answers": [
+            {"questionId": 1, "selected": [0]},
+            {"questionId": 2, "value": 12.5},
+        ]})
+        assert r1.status_code == 201
+        assert r1.json["score"] == 1.5 and r1.json["maxScore"] == 2
+        assert r1.json["scorePercent"] == 75 and r1.json["passed"] is True
+        stored = db.quizAttempts.find_one({"_id": F.oid(r1.json["attemptId"])})
+        assert stored["schemaVersion"] == 2
+        assert {"questionId": 2, "value": 12.5, "points": 0.5} in stored["answers"]
+
+        r2 = api.post(url, json={"studentId": str(e["studentId"]), "answers": [
+            {"questionId": 1, "selected": [0]},
+            {"questionId": 2, "value": 12.05},
+        ]})
+        assert r2.status_code == 201
+        assert r2.json["score"] == 2 and r2.json["scorePercent"] == 100
+        assert r2.json["bestScore"] == 100
+
+        r3 = api.post(url, json={"studentId": str(e["studentId"]), "answers": [
+            {"questionId": 1, "selected": [0]},
+            {"questionId": 2, "value": None},
+        ]})
+        assert r3.status_code == 201
+        assert r3.json["score"] == 1 and r3.json["scorePercent"] == 50
+
+        out = F.f8_dashboard(db, str(t["professorId"]), str(e["courseId"]))
+        assert quiz["_id"] in {row["quizId"] for row in out["quizStats"]}
+    finally:
+        db.quizAttempts.delete_many({"quizId": quiz["_id"]})
+        db.enrollments.update_many(
+            {"quizResults.quizId": quiz["_id"]},
+            {"$pull": {"quizResults": {"quizId": quiz["_id"]}}},
+        )
+        db.quizzes.delete_one({"_id": quiz["_id"]})
+
+
+def test_f7_v2_rejects_invalid_numeric_inputs(db, api):
+    for bad in (
+        [{"questionId": 2, "value": True}],
+        [{"questionId": 2, "value": "12"}],
+        [{"questionId": 2, "value": float("nan")}],
+        [{"questionId": 2, "value": float("inf")}],
+        [{"questionId": 2, "selected": [0], "value": 12}],
+        [{"questionId": 2}],
+    ):
+        with pytest.raises(F.FeatureError):
+            F._parse_answers(bad)
+
+    e = db.enrollments.find_one({"type": "mandatory"})
+    course = db.courses.find_one({"_id": e["courseId"]})
+    quiz = _make_v2_quiz(course["_id"], course["modules"][0]["moduleId"])
+    db.quizzes.insert_one(quiz)
+    url = f"/api/quizzes/{quiz['_id']}/attempts"
+    try:
+        r1 = api.post(url, json={"studentId": str(e["studentId"]),
+                                 "answers": [{"questionId": 1, "value": 12}]})
+        assert r1.status_code == 400
+        r2 = api.post(url, json={"studentId": str(e["studentId"]),
+                                 "answers": [{"questionId": 2, "selected": [0]}]})
+        assert r2.status_code == 400
+        assert db.quizAttempts.count_documents({"quizId": quiz["_id"]}) == 0
+    finally:
+        db.quizzes.delete_one({"_id": quiz["_id"]})
+
+
+def test_contenu_preserves_v2_numeric_question():
+    import random
+    mods = [(
+        "Module test",
+        [("Notion A", "Déf A"), ("Notion B", "Déf B"), ("Notion C", "Déf C")],
+        False,
+    )]
+    quiz = {
+        "schemaVersion": 2,
+        "title": "Quiz test",
+        "questions": [
+            {
+                "questionId": 1,
+                "type": "single",
+                "points": 1,
+                "text": "Q1",
+                "choices": [
+                    {"label": "A", "isCorrect": True},
+                    {"label": "B", "isCorrect": False},
+                    {"label": "C", "isCorrect": False},
+                ],
+                "explanation": "exp1",
+            },
+            {
+                "questionId": 2,
+                "type": "numeric",
+                "points": 1,
+                "text": "Combien vaut 6 x 7 ?",
+                "correctValue": 42,
+                "tolerance": 0.1,
+                "explanation": "6 x 7 = 42",
+            },
+        ],
+    }
+    contenu.fill_quiz(quiz, 0, mods, random.Random(0))
+    q2 = quiz["questions"][1]
+    assert q2["text"] == "Combien vaut 6 x 7 ?"
+    assert q2["correctValue"] == 42
+    assert q2["tolerance"] == 0.1
+    assert q2["explanation"] == "6 x 7 = 42"
