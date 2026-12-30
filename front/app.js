@@ -330,16 +330,24 @@ async function quizPage(cid, qid) {
   const fields = q.questions.map((qu, i) => h("fieldset", { class: "q" },
     h("legend", {}, `${i + 1}. ${qu.text}`),
     qu.type === "multiple" && h("p", { class: "soft small" }, "Plusieurs réponses possibles"),
-    qu.choices.map((ch, k) => h("label", {},
-      h("input", { type: qu.type === "multiple" ? "checkbox" : "radio", name: `q${qu.questionId}`, value: k }), ch.label))));
+    qu.type === "numeric"
+      ? h("label", {}, h("input", { type: "number", step: "any", name: `q${qu.questionId}` }), qu.unit ? ` ${qu.unit}` : "")
+      : qu.choices.map((ch, k) => h("label", {},
+        h("input", { type: qu.type === "multiple" ? "checkbox" : "radio", name: `q${qu.questionId}`, value: k }), ch.label))));
   const warn = h("p", { class: "note", role: "alert", hidden: true });
   const send = h("button", { class: "btn main" }, "Envoyer mes réponses");
   let sure = false;
   const form = h("form", { class: "sheet", onsubmit: (ev) => {
     ev.preventDefault();
-    const answers = q.questions.map((qu, i) => ({ questionId: qu.questionId,
-      selected: [...fields[i].querySelectorAll("input:checked")].map((x) => +x.value) }));
-    const empty = answers.filter((a) => !a.selected.length).length;
+    const answers = q.questions.map((qu, i) => {
+      if (qu.type === "numeric") {
+        const raw = fields[i].querySelector("input").value.trim();
+        return { questionId: qu.questionId, value: raw === "" ? null : Number(raw) };
+      }
+      return { questionId: qu.questionId,
+        selected: [...fields[i].querySelectorAll("input:checked")].map((x) => +x.value) };
+    });
+    const empty = answers.filter((a) => ("value" in a ? a.value === null : !a.selected.length)).length;
     if (empty && !sure) {
       sure = true;
       warn.hidden = false;
@@ -352,7 +360,9 @@ async function quizPage(cid, qid) {
       result(r, left - 1);
     });
   } }, title, h("p", {}, `${plural(left, "tentative")} restante${left > 1 ? "s" : ""}.`), fields, warn, h("div", {}, send));
-  form.addEventListener("change", () => { sure = false; warn.hidden = true; send.textContent = "Envoyer mes réponses"; });
+  const resetWarn = () => { sure = false; warn.hidden = true; send.textContent = "Envoyer mes réponses"; };
+  form.addEventListener("change", resetWarn);
+  form.addEventListener("input", resetWarn);
 
   function result(r, remaining) {
     r.details.forEach((d, i) => {

@@ -61,7 +61,7 @@ la route, le code de réponse et la durée.
 Autres commandes :
 
 ```bash
-python -m pytest -q                    # 27 tests sur une base dédiée elearning_test (créée puis supprimée)
+python -m pytest -q                    # 31 tests sur une base dédiée elearning_test (créée puis supprimée)
 python -m scripts.contenu              # met à jour les textes d'une base déjà remplie, sans toucher aux élèves
 python -m scripts.explain_indexes      # preuves explain("executionStats") avant/après → results/
 python -m scripts.seed --students 400  # petit jeu de données pour essayer rapidement
