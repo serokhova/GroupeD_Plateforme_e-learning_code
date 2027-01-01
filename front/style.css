@@ -43,7 +43,7 @@ main > * { min-width: 0; }
 .btn.main:hover { background: #1c3798; }
 .btn.danger { color: var(--red); border-color: #dba4a4; }
 .btn:disabled { opacity: .55; cursor: default; }
-select, textarea { border: 1px solid #a9b4cc; border-radius: 8px; background: #fff; padding: 8px 12px; }
+select, textarea, input[type="number"] { border: 1px solid #a9b4cc; border-radius: 8px; background: #fff; padding: 8px 12px; }
 textarea { width: 100%; min-height: 84px; resize: vertical; }
 label.field { display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
 label.field select { font-size: 16px; color: var(--ink); }

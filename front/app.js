@@ -184,7 +184,7 @@ async function myCourses() {
     h("div", {}, h("h1", {}, "Mes cours"), h("p", { class: "soft" }, `Classe ${st.className}`)),
     block("Cours obligatoires", mine.filter((c) => !c.isOptional)),
     block("Mes options", mine.filter((c) => c.isOptional)),
-    h("p", {}, link("#/catalogue", "Choisir une option dans le catalogue")),
+    h("p", {}, link("#/catalogue", "Choisir une option dans le catalogue", "btn main")),
   ];
 }
 
