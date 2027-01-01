@@ -4,6 +4,7 @@ Prérequis : MongoDB en replica set (transactions F7/F10), MONGODB_URI dans .env
 Lancement : python -m pytest -q
 """
 import pytest
+from bson import ObjectId
 from pymongo.errors import WriteError
 
 from elearning import features as F
@@ -29,6 +30,13 @@ def api(db):
 
 def enrolled(db, **flt):
     return db.enrollments.find_one(flt)
+
+
+def draft_course(db):
+    course = db.courses.find_one({"status": "published"})
+    draft = {**course, "_id": ObjectId(), "status": "draft"}
+    db.courses.insert_one(draft)
+    return draft
 
 
 # ------------------------------------------------------------------ F1
@@ -58,6 +66,35 @@ def test_f1_rejects_mandatory_and_other_level(db):
 def test_f1_operator_injection_is_rejected(db, api):
     st = db.students.find_one()
     r = api.post(f"/api/students/{st['_id']}/enrollments", json={"courseId": {"$ne": None}})
+    assert r.status_code == 400
+
+
+def test_f1_missing_student_and_course_return_404(db, api):
+    st = db.students.find_one()
+    course = db.courses.find_one({"status": "published"})
+    missing_id = ObjectId()
+
+    r = api.post(f"/api/students/{missing_id}/enrollments",
+                 json={"courseId": str(course["_id"])})
+    assert r.status_code == 404
+
+    r = api.post(f"/api/students/{st['_id']}/enrollments",
+                 json={"courseId": str(missing_id)})
+    assert r.status_code == 404
+
+
+def test_f1_draft_course_and_non_json_body_are_rejected(db, api):
+    st = db.students.find_one()
+    draft = draft_course(db)
+    try:
+        r = api.post(f"/api/students/{st['_id']}/enrollments",
+                     json={"courseId": str(draft["_id"])})
+        assert r.status_code == 404
+    finally:
+        db.courses.delete_one({"_id": draft["_id"]})
+
+    r = api.post(f"/api/students/{st['_id']}/enrollments",
+                 data="not JSON", content_type="text/plain")
     assert r.status_code == 400
 
 
@@ -128,6 +165,36 @@ def test_f3_overview_with_progress(db, api):
     flags = [l["completed"] for m in c["modules"] for l in m["lessons"]]
     assert sum(flags) == len(e["completedLessonIds"])
     assert len(c["recentComments"]) <= 5
+
+
+def test_f3_missing_and_draft_course_return_404(db, api):
+    missing_id = ObjectId()
+    assert api.get(f"/api/courses/{missing_id}").status_code == 404
+
+    draft = draft_course(db)
+    try:
+        assert api.get(f"/api/courses/{draft['_id']}").status_code == 404
+    finally:
+        db.courses.delete_one({"_id": draft["_id"]})
+
+
+def test_f3_progress_is_none_without_enrollment_or_student_id(db, api):
+    course = db.courses.find_one({"isOptional": True, "status": "published"})
+    no_enrollments = db.enrollments.distinct("studentId", {"courseId": course["_id"]})
+    student = db.students.find_one({
+        "level": course["level"],
+        "_id": {"$nin": no_enrollments},
+    })
+    assert student is not None
+
+    without_student = api.get(f"/api/courses/{course['_id']}")
+    assert without_student.status_code == 200
+    assert without_student.json["progress"] is None
+
+    not_enrolled = api.get(
+        f"/api/courses/{course['_id']}?studentId={student['_id']}")
+    assert not_enrolled.status_code == 200
+    assert not_enrolled.json["progress"] is None
 
 
 # ------------------------------------------------------------------ F4
@@ -274,6 +341,37 @@ def test_f10_refuses_mandatory(db):
     with pytest.raises(F.FeatureError, match="obligatoire"):
         F.f10_unenroll(db, str(e["studentId"]), str(e["courseId"]))
     assert db.enrollments.count_documents({"_id": e["_id"]}) == 1
+
+
+def test_f10_unenroll_option_without_attempts(db, api):
+    course = db.courses.find_one({"isOptional": True, "status": "published"})
+    enrolled_ids = db.enrollments.distinct("studentId", {"courseId": course["_id"]})
+    student = db.students.find_one({
+        "level": course["level"],
+        "_id": {"$nin": enrolled_ids},
+    })
+    assert student is not None
+
+    enrolled_response = api.post(
+        f"/api/students/{student['_id']}/enrollments",
+        json={"courseId": str(course["_id"])},
+    )
+    assert enrolled_response.status_code == 201
+    assert db.quizAttempts.count_documents(
+        {"studentId": student["_id"], "courseId": course["_id"]}) == 0
+
+    response = api.delete(
+        f"/api/students/{student['_id']}/enrollments/{course['_id']}")
+    assert response.status_code == 200
+    assert response.json["deletedAttempts"] == 0
+    assert db.enrollments.count_documents(
+        {"studentId": student["_id"], "courseId": course["_id"]}) == 0
+
+
+def test_f10_invalid_id_returns_400(api):
+    response = api.delete(
+        "/api/students/not-an-object-id/enrollments/000000000000000000000000")
+    assert response.status_code == 400
 
 
 # ------------------------------------------------------------------ validation
