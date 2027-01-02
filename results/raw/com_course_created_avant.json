@@ -5,7 +5,7 @@
     "parsedQuery": {
       "courseId": {
         "$eq": {
-          "$oid": "6b3579124b301997c414d4ff"
+          "$oid": "6b38d888904c7b28fb48e133"
         }
       }
     },
@@ -32,7 +32,7 @@
         "filter": {
           "courseId": {
             "$eq": {
-              "$oid": "6b3579124b301997c414d4ff"
+              "$oid": "6b38d888904c7b28fb48e133"
             }
           }
         },
@@ -45,17 +45,17 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 5,
-    "executionTimeMillis": 9,
+    "executionTimeMillis": 0,
     "totalKeysExamined": 0,
-    "totalDocsExamined": 20569,
+    "totalDocsExamined": 411,
     "executionStages": {
       "isCached": false,
       "stage": "SORT",
       "nReturned": 5,
-      "executionTimeMillisEstimate": 6,
-      "works": 20576,
+      "executionTimeMillisEstimate": 0,
+      "works": 418,
       "advanced": 5,
-      "needTime": 20570,
+      "needTime": 412,
       "needYield": 0,
       "saveState": 0,
       "restoreState": 0,
@@ -66,34 +66,34 @@
       "memLimit": 104857600,
       "limitAmount": 5,
       "type": "simple",
-      "totalDataSizeSorted": 976,
+      "totalDataSizeSorted": 982,
       "usedDisk": false,
       "spills": 0,
       "spilledRecords": 0,
       "spilledBytes": 0,
       "spilledDataStorageSize": 0,
-      "peakTrackedMemBytes": 988,
+      "peakTrackedMemBytes": 987,
       "inputStage": {
         "stage": "COLLSCAN",
         "filter": {
           "courseId": {
             "$eq": {
-              "$oid": "6b3579124b301997c414d4ff"
+              "$oid": "6b38d888904c7b28fb48e133"
             }
           }
         },
-        "nReturned": 260,
-        "executionTimeMillisEstimate": 6,
-        "works": 20570,
-        "advanced": 260,
-        "needTime": 20309,
+        "nReturned": 11,
+        "executionTimeMillisEstimate": 0,
+        "works": 412,
+        "advanced": 11,
+        "needTime": 400,
         "needYield": 0,
         "saveState": 0,
         "restoreState": 0,
         "isEOF": 1,
         "nss": "elearning.comments",
         "direction": "forward",
-        "docsExamined": 20569
+        "docsExamined": 411
       }
     }
   },
@@ -102,7 +102,7 @@
     "find": "comments",
     "filter": {
       "courseId": {
-        "$oid": "6b3579124b301997c414d4ff"
+        "$oid": "6b38d888904c7b28fb48e133"
       }
     },
     "sort": {
@@ -112,8 +112,8 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "C3PO",
-    "port": 27027,
+    "host": "elitebook-845g7",
+    "port": 27017,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
   },
@@ -133,8 +133,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798666579,
-        "i": 10
+        "t": 1798887564,
+        "i": 30
       }
     },
     "signature": {
@@ -149,8 +149,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798666579,
-      "i": 10
+      "t": 1798887564,
+      "i": 30
     }
   }
 }

@@ -5,7 +5,7 @@
     "parsedQuery": {
       "courseId": {
         "$eq": {
-          "$oid": "6b3579124b301997c414d4ff"
+          "$oid": "6b38d888904c7b28fb48e133"
         }
       }
     },
@@ -45,7 +45,7 @@
           "direction": "forward",
           "indexBounds": {
             "courseId": [
-              "[ObjectId('6b3579124b301997c414d4ff'), ObjectId('6b3579124b301997c414d4ff')]"
+              "[ObjectId('6b38d888904c7b28fb48e133'), ObjectId('6b38d888904c7b28fb48e133')]"
             ],
             "createdAt": [
               "[MaxKey, MinKey]"
@@ -118,7 +118,7 @@
           "direction": "forward",
           "indexBounds": {
             "courseId": [
-              "[ObjectId('6b3579124b301997c414d4ff'), ObjectId('6b3579124b301997c414d4ff')]"
+              "[ObjectId('6b38d888904c7b28fb48e133'), ObjectId('6b38d888904c7b28fb48e133')]"
             ],
             "createdAt": [
               "[MaxKey, MinKey]"
@@ -138,7 +138,7 @@
     "find": "comments",
     "filter": {
       "courseId": {
-        "$oid": "6b3579124b301997c414d4ff"
+        "$oid": "6b38d888904c7b28fb48e133"
       }
     },
     "sort": {
@@ -148,8 +148,8 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "C3PO",
-    "port": 27027,
+    "host": "elitebook-845g7",
+    "port": 27017,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
   },
@@ -169,8 +169,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798666579,
-        "i": 15
+        "t": 1798887564,
+        "i": 35
       }
     },
     "signature": {
@@ -185,8 +185,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798666579,
-      "i": 15
+      "t": 1798887564,
+      "i": 35
     }
   }
 }

@@ -7,7 +7,7 @@
         {
           "courseId": {
             "$eq": {
-              "$oid": "6b3579124b301997c414d66a"
+              "$oid": "6b38d888904c7b28fb48e0b8"
             }
           }
         },
@@ -15,13 +15,10 @@
           "classId": {
             "$in": [
               {
-                "$oid": "6b3579124b301997c41501cd"
+                "$oid": "6b38d888904c7b28fb48f547"
               },
               {
-                "$oid": "6b3579124b301997c41506a4"
-              },
-              {
-                "$oid": "6b3579124b301997c4150b7b"
+                "$oid": "6b38d888904c7b28fb48f571"
               }
             ]
           }
@@ -54,7 +51,7 @@
                 {
                   "courseId": {
                     "$eq": {
-                      "$oid": "6b3579124b301997c414d66a"
+                      "$oid": "6b38d888904c7b28fb48e0b8"
                     }
                   }
                 },
@@ -62,13 +59,10 @@
                   "classId": {
                     "$in": [
                       {
-                        "$oid": "6b3579124b301997c41501cd"
+                        "$oid": "6b38d888904c7b28fb48f547"
                       },
                       {
-                        "$oid": "6b3579124b301997c41506a4"
-                      },
-                      {
-                        "$oid": "6b3579124b301997c4150b7b"
+                        "$oid": "6b38d888904c7b28fb48f571"
                       }
                     ]
                   }
@@ -81,27 +75,27 @@
         }
       },
       "slotBasedPlan": {
-        "slots": "$$RESULT=s27 env: { s9 = InList(ObjectId('6b3579124b301997c41501cd') ObjectId('6b3579124b301997c41506a4') ObjectId('6b3579124b301997c4150b7b')) }",
-        "stages": "[4] project [s27 = newBsonObj(\"_id\", s25, \"avgBestScore\", s19, \"students\", s21, \"passedStudents\", s26)] \n[4] project [s25 = newObj(\"classId\", s17, \"quizId\", s18), s26 = doubleDoubleSumFinalize(s24)] \n[4] group [s17, s18] [s19 = _internalArithmeticAverage::accumulate(s19, s15), s21 = _internalCount::accumulate(s21, 1), s24 = aggDoubleDoubleSum(\n    if coerceToBool(s16) \n    then 1 \n    else 0 \n)] spillSlots[s20, s22, s23] mergingExprs[_internalArithmeticAverage::merge(s20), _internalCount::merge(s22), aggMergeDoubleDoubleSums(s23)] \n[4] extract_field_paths inputs[s14 = Get(_id)/Id, s15 = Get(best)/Id, s16 = Get(passed)/Id] outputs[s17 = Get(_id)/Traverse/Get(classId)/Id, s18 = Get(_id)/Traverse/Get(quizId)/Id] \n[3] project [s14 = newObj(\"classId\", s3, \"quizId\", s5, \"studentId\", s7), s15 = (s11 ?: null), s16 = (s13 ?: null)] \n[3] group [s3, s5, s7] [s11 = max(fillType(s6, 1088, Nothing)), s13 = max(fillType(s4, 1088, Nothing))] spillSlots[s10, s12] mergingExprs[max(fillType(s10, 1088, Nothing)), max(fillType(s12, 1088, Nothing))] \n[1] filter {(traverseF(s8, lambda(l3.0) { ((move(l3.0) == bsonObjectId(\"6b3579124b301997c414d66a\")) ?: false) }, false) && traverseF(s3, lambda(l4.0) { isMember(move(l4.0), s9) }, false))} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = classId, s4 = passed, s5 = quizId, s6 = scorePercent, s7 = studentId, s8 = courseId] @\"854072f8-9124-47db-814b-1d7bff666f0c\" "
+        "slots": "$$RESULT=s27 env: { s9 = InList(ObjectId('6b38d888904c7b28fb48f547') ObjectId('6b38d888904c7b28fb48f571')) }",
+        "stages": "[4] project [s27 = newBsonObj(\"_id\", s25, \"avgBestScore\", s19, \"students\", s21, \"passedStudents\", s26)] \n[4] project [s25 = newObj(\"classId\", s17, \"quizId\", s18), s26 = doubleDoubleSumFinalize(s24)] \n[4] group [s17, s18] [s19 = _internalArithmeticAverage::accumulate(s19, s15), s21 = _internalCount::accumulate(s21, 1), s24 = aggDoubleDoubleSum(\n    if coerceToBool(s16) \n    then 1 \n    else 0 \n)] spillSlots[s20, s22, s23] mergingExprs[_internalArithmeticAverage::merge(s20), _internalCount::merge(s22), aggMergeDoubleDoubleSums(s23)] \n[4] extract_field_paths inputs[s14 = Get(_id)/Id, s15 = Get(best)/Id, s16 = Get(passed)/Id] outputs[s17 = Get(_id)/Traverse/Get(classId)/Id, s18 = Get(_id)/Traverse/Get(quizId)/Id] \n[3] project [s14 = newObj(\"classId\", s3, \"quizId\", s5, \"studentId\", s7), s15 = (s11 ?: null), s16 = (s13 ?: null)] \n[3] group [s3, s5, s7] [s11 = max(fillType(s6, 1088, Nothing)), s13 = max(fillType(s4, 1088, Nothing))] spillSlots[s10, s12] mergingExprs[max(fillType(s10, 1088, Nothing)), max(fillType(s12, 1088, Nothing))] \n[1] filter {(traverseF(s8, lambda(l3.0) { ((move(l3.0) == bsonObjectId(\"6b38d888904c7b28fb48e0b8\")) ?: false) }, false) && traverseF(s3, lambda(l4.0) { isMember(move(l4.0), s9) }, false))} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = classId, s4 = passed, s5 = quizId, s6 = scorePercent, s7 = studentId, s8 = courseId] @\"6e655491-5a89-4956-ba1b-b1d10c556c25\" "
       }
     },
     "rejectedPlans": []
   },
   "executionStats": {
     "executionSuccess": true,
-    "nReturned": 16,
-    "executionTimeMillis": 516,
+    "nReturned": 7,
+    "executionTimeMillis": 14,
     "totalKeysExamined": 0,
-    "totalDocsExamined": 802345,
+    "totalDocsExamined": 16470,
     "executionStages": {
       "stage": "project",
       "planNodeId": 4,
-      "nReturned": 16,
-      "executionTimeMillisEstimate": 515,
+      "nReturned": 7,
+      "executionTimeMillisEstimate": 6,
       "opens": 1,
       "closes": 1,
-      "saveState": 30,
-      "restoreState": 30,
+      "saveState": 0,
+      "restoreState": 0,
       "isEOF": 1,
       "projections": {
         "27": "newBsonObj(\"_id\", s25, \"avgBestScore\", s19, \"students\", s21, \"passedStudents\", s26) "
@@ -109,12 +103,12 @@
       "inputStage": {
         "stage": "project",
         "planNodeId": 4,
-        "nReturned": 16,
-        "executionTimeMillisEstimate": 515,
+        "nReturned": 7,
+        "executionTimeMillisEstimate": 6,
         "opens": 1,
         "closes": 1,
-        "saveState": 30,
-        "restoreState": 30,
+        "saveState": 0,
+        "restoreState": 0,
         "isEOF": 1,
         "projections": {
           "25": "newObj(\"classId\", s17, \"quizId\", s18) ",
@@ -123,12 +117,12 @@
         "inputStage": {
           "stage": "group",
           "planNodeId": 4,
-          "nReturned": 16,
-          "executionTimeMillisEstimate": 515,
+          "nReturned": 7,
+          "executionTimeMillisEstimate": 6,
           "opens": 1,
           "closes": 1,
-          "saveState": 30,
-          "restoreState": 30,
+          "saveState": 0,
+          "restoreState": 0,
           "isEOF": 1,
           "groupBySlots": [
             17,
@@ -154,26 +148,26 @@
           "spilledBytes": 0,
           "spilledRecords": 0,
           "spilledDataStorageSize": 0,
-          "peakTrackedMemBytes": 3430,
+          "peakTrackedMemBytes": 1715,
           "inputStage": {
             "stage": "extract_field_paths",
             "planNodeId": 4,
-            "nReturned": 201,
-            "executionTimeMillisEstimate": 515,
+            "nReturned": 85,
+            "executionTimeMillisEstimate": 6,
             "opens": 1,
             "closes": 1,
-            "saveState": 30,
-            "restoreState": 30,
+            "saveState": 0,
+            "restoreState": 0,
             "isEOF": 1,
             "inputStage": {
               "stage": "project",
               "planNodeId": 3,
-              "nReturned": 201,
-              "executionTimeMillisEstimate": 515,
+              "nReturned": 85,
+              "executionTimeMillisEstimate": 6,
               "opens": 1,
               "closes": 1,
-              "saveState": 30,
-              "restoreState": 30,
+              "saveState": 0,
+              "restoreState": 0,
               "isEOF": 1,
               "projections": {
                 "14": "newObj(\"classId\", s3, \"quizId\", s5, \"studentId\", s7) ",
@@ -183,12 +177,12 @@
               "inputStage": {
                 "stage": "group",
                 "planNodeId": 3,
-                "nReturned": 201,
-                "executionTimeMillisEstimate": 515,
+                "nReturned": 85,
+                "executionTimeMillisEstimate": 6,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 30,
-                "restoreState": 30,
+                "saveState": 0,
+                "restoreState": 0,
                 "isEOF": 1,
                 "groupBySlots": [
                   3,
@@ -212,30 +206,30 @@
                 "spilledBytes": 0,
                 "spilledRecords": 0,
                 "spilledDataStorageSize": 0,
-                "peakTrackedMemBytes": 18532,
+                "peakTrackedMemBytes": 5311,
                 "inputStage": {
                   "stage": "filter",
                   "planNodeId": 1,
-                  "nReturned": 311,
-                  "executionTimeMillisEstimate": 515,
+                  "nReturned": 115,
+                  "executionTimeMillisEstimate": 6,
                   "opens": 1,
                   "closes": 1,
-                  "saveState": 30,
-                  "restoreState": 30,
+                  "saveState": 0,
+                  "restoreState": 0,
                   "isEOF": 1,
-                  "numTested": 802345,
-                  "filter": "(traverseF(s8, lambda(l3.0) { ((move(l3.0) == bsonObjectId(\"6b3579124b301997c414d66a\")) ?: false) }, false) && traverseF(s3, lambda(l4.0) { isMember(move(l4.0), s9) }, false)) ",
+                  "numTested": 16470,
+                  "filter": "(traverseF(s8, lambda(l3.0) { ((move(l3.0) == bsonObjectId(\"6b38d888904c7b28fb48e0b8\")) ?: false) }, false) && traverseF(s3, lambda(l4.0) { isMember(move(l4.0), s9) }, false)) ",
                   "inputStage": {
                     "stage": "scan",
                     "planNodeId": 1,
-                    "nReturned": 802345,
-                    "executionTimeMillisEstimate": 403,
+                    "nReturned": 16470,
+                    "executionTimeMillisEstimate": 6,
                     "opens": 1,
                     "closes": 1,
-                    "saveState": 30,
-                    "restoreState": 30,
+                    "saveState": 0,
+                    "restoreState": 0,
                     "isEOF": 1,
-                    "numReads": 802345,
+                    "numReads": 16470,
                     "recordSlot": 1,
                     "recordIdSlot": 2,
                     "scanFieldNames": [
@@ -264,25 +258,22 @@
     }
   },
   "queryShapeHash": "F9695ACAF4795F37503568C77B190DB7E2C436B484C99C63545415E69FBEC7AB",
-  "peakTrackedMemBytes": 21962,
+  "peakTrackedMemBytes": 7026,
   "command": {
     "aggregate": "quizAttempts",
     "pipeline": [
       {
         "$match": {
           "courseId": {
-            "$oid": "6b3579124b301997c414d66a"
+            "$oid": "6b38d888904c7b28fb48e0b8"
           },
           "classId": {
             "$in": [
               {
-                "$oid": "6b3579124b301997c41501cd"
+                "$oid": "6b38d888904c7b28fb48f547"
               },
               {
-                "$oid": "6b3579124b301997c41506a4"
-              },
-              {
-                "$oid": "6b3579124b301997c4150b7b"
+                "$oid": "6b38d888904c7b28fb48f571"
               }
             ]
           }
@@ -331,8 +322,8 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "C3PO",
-    "port": 27027,
+    "host": "elitebook-845g7",
+    "port": 27017,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
   },
@@ -352,8 +343,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798666574,
-        "i": 3
+        "t": 1798887564,
+        "i": 5
       }
     },
     "signature": {
@@ -368,8 +359,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798666574,
-      "i": 3
+      "t": 1798887564,
+      "i": 5
     }
   }
 }

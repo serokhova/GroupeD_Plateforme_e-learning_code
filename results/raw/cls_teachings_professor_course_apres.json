@@ -9,14 +9,14 @@
             {
               "courseId": {
                 "$eq": {
-                  "$oid": "6b3579124b301997c414d66a"
+                  "$oid": "6b38d888904c7b28fb48e0b8"
                 }
               }
             },
             {
               "professorId": {
                 "$eq": {
-                  "$oid": "6b3579124b301997c414cff5"
+                  "$oid": "6b38d888904c7b28fb48dad1"
                 }
               }
             }
@@ -48,14 +48,14 @@
                 {
                   "professorId": {
                     "$eq": {
-                      "$oid": "6b3579124b301997c414cff5"
+                      "$oid": "6b38d888904c7b28fb48dad1"
                     }
                   }
                 },
                 {
                   "courseId": {
                     "$eq": {
-                      "$oid": "6b3579124b301997c414d66a"
+                      "$oid": "6b38d888904c7b28fb48e0b8"
                     }
                   }
                 }
@@ -88,10 +88,10 @@
           "direction": "forward",
           "indexBounds": {
             "teachings.professorId": [
-              "[ObjectId('6b3579124b301997c414cff5'), ObjectId('6b3579124b301997c414cff5')]"
+              "[ObjectId('6b38d888904c7b28fb48dad1'), ObjectId('6b38d888904c7b28fb48dad1')]"
             ],
             "teachings.courseId": [
-              "[ObjectId('6b3579124b301997c414d66a'), ObjectId('6b3579124b301997c414d66a')]"
+              "[ObjectId('6b38d888904c7b28fb48e0b8'), ObjectId('6b38d888904c7b28fb48e0b8')]"
             ]
           }
         }
@@ -101,17 +101,17 @@
   },
   "executionStats": {
     "executionSuccess": true,
-    "nReturned": 3,
+    "nReturned": 2,
     "executionTimeMillis": 0,
-    "totalKeysExamined": 3,
-    "totalDocsExamined": 3,
+    "totalKeysExamined": 2,
+    "totalDocsExamined": 2,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_SIMPLE",
-      "nReturned": 3,
+      "nReturned": 2,
       "executionTimeMillisEstimate": 0,
-      "works": 4,
-      "advanced": 3,
+      "works": 3,
+      "advanced": 2,
       "needTime": 0,
       "needYield": 0,
       "saveState": 0,
@@ -129,14 +129,14 @@
                 {
                   "professorId": {
                     "$eq": {
-                      "$oid": "6b3579124b301997c414cff5"
+                      "$oid": "6b38d888904c7b28fb48dad1"
                     }
                   }
                 },
                 {
                   "courseId": {
                     "$eq": {
-                      "$oid": "6b3579124b301997c414d66a"
+                      "$oid": "6b38d888904c7b28fb48e0b8"
                     }
                   }
                 }
@@ -144,24 +144,24 @@
             }
           }
         },
-        "nReturned": 3,
+        "nReturned": 2,
         "executionTimeMillisEstimate": 0,
-        "works": 4,
-        "advanced": 3,
+        "works": 3,
+        "advanced": 2,
         "needTime": 0,
         "needYield": 0,
         "saveState": 0,
         "restoreState": 0,
         "isEOF": 1,
         "nss": "elearning.classes",
-        "docsExamined": 3,
+        "docsExamined": 2,
         "alreadyHasObj": 0,
         "inputStage": {
           "stage": "IXSCAN",
-          "nReturned": 3,
+          "nReturned": 2,
           "executionTimeMillisEstimate": 0,
-          "works": 4,
-          "advanced": 3,
+          "works": 3,
+          "advanced": 2,
           "needTime": 0,
           "needYield": 0,
           "saveState": 0,
@@ -189,33 +189,33 @@
           "direction": "forward",
           "indexBounds": {
             "teachings.professorId": [
-              "[ObjectId('6b3579124b301997c414cff5'), ObjectId('6b3579124b301997c414cff5')]"
+              "[ObjectId('6b38d888904c7b28fb48dad1'), ObjectId('6b38d888904c7b28fb48dad1')]"
             ],
             "teachings.courseId": [
-              "[ObjectId('6b3579124b301997c414d66a'), ObjectId('6b3579124b301997c414d66a')]"
+              "[ObjectId('6b38d888904c7b28fb48e0b8'), ObjectId('6b38d888904c7b28fb48e0b8')]"
             ]
           },
-          "keysExamined": 3,
+          "keysExamined": 2,
           "seeks": 1,
-          "dupsTested": 3,
+          "dupsTested": 2,
           "dupsDropped": 0,
-          "peakTrackedMemBytes": 26
+          "peakTrackedMemBytes": 18
         }
       }
     }
   },
   "queryShapeHash": "60C4F03D51CFC57B4BDBF05CD2AD2721BE07B644D774B969F73D0FEBE5975FCF",
-  "peakTrackedMemBytes": 26,
+  "peakTrackedMemBytes": 18,
   "command": {
     "find": "classes",
     "filter": {
       "teachings": {
         "$elemMatch": {
           "professorId": {
-            "$oid": "6b3579124b301997c414cff5"
+            "$oid": "6b38d888904c7b28fb48dad1"
           },
           "courseId": {
-            "$oid": "6b3579124b301997c414d66a"
+            "$oid": "6b38d888904c7b28fb48e0b8"
           }
         }
       }
@@ -226,8 +226,8 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "C3PO",
-    "port": 27027,
+    "host": "elitebook-845g7",
+    "port": 27017,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
   },
@@ -247,8 +247,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798666579,
-        "i": 5
+        "t": 1798887564,
+        "i": 25
       }
     },
     "signature": {
@@ -263,8 +263,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798666579,
-      "i": 5
+      "t": 1798887564,
+      "i": 25
     }
   }
 }

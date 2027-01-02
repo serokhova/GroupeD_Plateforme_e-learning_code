@@ -166,7 +166,7 @@ def main():
     db = get_db()
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
     counts = {c: db[c].estimated_document_count() for c in
-              ("courses", "classes", "enrollments", "quizAttempts")}
+              ("courses", "classes", "enrollments", "quizAttempts", "lessons", "comments")}
     print("Volumes :", counts)
     drop_secondary_indexes(db)
     specs = build_specs(db)

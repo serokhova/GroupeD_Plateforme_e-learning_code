@@ -7,14 +7,14 @@
         {
           "courseId": {
             "$eq": {
-              "$oid": "6b3579124b301997c414da31"
+              "$oid": "6b38d888904c7b28fb48efa7"
             }
           }
         },
         {
           "studentId": {
             "$eq": {
-              "$oid": "6b3579124b301997c4151351"
+              "$oid": "6b38d888904c7b28fb48f59c"
             }
           }
         }
@@ -62,10 +62,10 @@
             "direction": "forward",
             "indexBounds": {
               "studentId": [
-                "[ObjectId('6b3579124b301997c4151351'), ObjectId('6b3579124b301997c4151351')]"
+                "[ObjectId('6b38d888904c7b28fb48f59c'), ObjectId('6b38d888904c7b28fb48f59c')]"
               ],
               "courseId": [
-                "[ObjectId('6b3579124b301997c414da31'), ObjectId('6b3579124b301997c414da31')]"
+                "[ObjectId('6b38d888904c7b28fb48efa7'), ObjectId('6b38d888904c7b28fb48efa7')]"
               ]
             }
           }
@@ -151,10 +151,10 @@
             "direction": "forward",
             "indexBounds": {
               "studentId": [
-                "[ObjectId('6b3579124b301997c4151351'), ObjectId('6b3579124b301997c4151351')]"
+                "[ObjectId('6b38d888904c7b28fb48f59c'), ObjectId('6b38d888904c7b28fb48f59c')]"
               ],
               "courseId": [
-                "[ObjectId('6b3579124b301997c414da31'), ObjectId('6b3579124b301997c414da31')]"
+                "[ObjectId('6b38d888904c7b28fb48efa7'), ObjectId('6b38d888904c7b28fb48efa7')]"
               ]
             },
             "keysExamined": 1,
@@ -172,10 +172,10 @@
     "find": "enrollments",
     "filter": {
       "studentId": {
-        "$oid": "6b3579124b301997c4151351"
+        "$oid": "6b38d888904c7b28fb48f59c"
       },
       "courseId": {
-        "$oid": "6b3579124b301997c414da31"
+        "$oid": "6b38d888904c7b28fb48efa7"
       }
     },
     "projection": {
@@ -186,8 +186,8 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "C3PO",
-    "port": 27027,
+    "host": "elitebook-845g7",
+    "port": 27017,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
   },
@@ -207,8 +207,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798666573,
-        "i": 3
+        "t": 1798887563,
+        "i": 26
       }
     },
     "signature": {
@@ -223,8 +223,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798666573,
-      "i": 3
+      "t": 1798887563,
+      "i": 26
     }
   }
 }

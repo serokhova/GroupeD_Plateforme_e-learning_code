@@ -91,13 +91,13 @@
       },
       "memLimit": 104857600,
       "type": "simple",
-      "totalDataSizeSorted": 4188,
+      "totalDataSizeSorted": 4056,
       "usedDisk": false,
       "spills": 0,
       "spilledRecords": 0,
       "spilledBytes": 0,
       "spilledDataStorageSize": 0,
-      "peakTrackedMemBytes": 4188,
+      "peakTrackedMemBytes": 4056,
       "inputStage": {
         "stage": "PROJECTION_DEFAULT",
         "nReturned": 14,
@@ -171,8 +171,8 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "C3PO",
-    "port": 27027,
+    "host": "elitebook-845g7",
+    "port": 27017,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
   },
@@ -192,8 +192,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798666578,
-        "i": 3
+        "t": 1798887564,
+        "i": 15
       }
     },
     "signature": {
@@ -208,8 +208,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798666578,
-      "i": 3
+      "t": 1798887564,
+      "i": 15
     }
   }
 }

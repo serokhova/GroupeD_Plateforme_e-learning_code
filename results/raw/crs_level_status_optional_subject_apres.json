@@ -196,8 +196,8 @@
     "$db": "elearning"
   },
   "serverInfo": {
-    "host": "C3PO",
-    "port": 27027,
+    "host": "elitebook-845g7",
+    "port": 27017,
     "version": "8.3.11",
     "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
   },
@@ -217,8 +217,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798666578,
-        "i": 8
+        "t": 1798887564,
+        "i": 20
       }
     },
     "signature": {
@@ -233,8 +233,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798666578,
-      "i": 8
+      "t": 1798887564,
+      "i": 20
     }
   }
 }
